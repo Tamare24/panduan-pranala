@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Pixelify+Sans:wght@400..700&display=swap">
-<link rel="stylesheet" href="gaya.css">
+<link rel="stylesheet" href="gaya.css?v=26">
 </head>
 <body>
 <a class="skip" href="#isi">Langsung ke panduan</a>
@@ -138,8 +138,8 @@ Tekan A ya~</div>
       <div class="keymap">
         <span class="cap">A</span><p>Geser ke pilihan berikutnya.</p>
         <span class="cap">B</span><p>Pilih atau lakukan.</p>
-        <span class="cap hold-cap">◄A</span><p>Tahan A: kembali, keluar, atau simpan.<small>Di mana pun kamu tersesat, tahan A untuk pulang.</small></p>
-        <span class="cap hold-cap">◄B</span><p>Tahan B: aksi khusus.<small>Mengelus terus, menggosok busa saat mandi, menyalakan musik fokus, atau pindah ke surat lain.</small></p>
+        <span class="cap hold-cap">◄A</span><p>Tahan A: kembali, keluar, atau simpan.<small>Di mana pun kamu tersesat, tahan A untuk pulang. Di desa, pulangnya lewat peta (klik A).</small></p>
+        <span class="cap hold-cap">◄B</span><p>Tahan B: aksi khusus.<small>Mengelus terus, menggosok busa saat mandi, menyalakan musik fokus, mengganti lagu menu, atau pindah ke surat lain.</small></p>
         <span class="cap">A+B</span><p>Tahan keduanya 3 detik, lalu lepas: Pranala menyala ulang.<small>Pakai hanya kalau layar terasa macet. Data tidak hilang.</small></p>
       </div>
       <p>Saat layar sedang tidur (menampilkan foto atau jam), tekan tombol apa saja untuk membangunkan. Tekanan pertama hanya membangunkan, jadi tidak ada yang terpilih tanpa sengaja.</p>
@@ -173,7 +173,7 @@ Tekan A ya~</div>
       </dl>
 
       <h3>Hadiah harian</h3>
-      <p>Sekali sehari, saat kamu membuka kamar, Pranala memberi koin. Hadiahnya mulai dari 10 koin dan naik 2 koin untuk setiap hari berturut-turut. Setiap hari ketujuh ada bonus 10 koin lagi. Hadiah ini butuh jam yang sudah tersinkron (lihat <a href="#wifi">WiFi</a>).</p>
+      <p>Sekali sehari, saat kamu membuka kamar, Pranala memberi koin. Hadiahnya mulai dari 10 koin dan naik 2 koin untuk setiap hari berturut-turut. Setiap hari ketujuh ada bonus 10 koin lagi. Hadiah ini butuh jam yang sudah benar (lihat <a href="#wifi">WiFi</a>).</p>
     </section>
 
     <section id="tumbuh">
@@ -224,22 +224,67 @@ Tekan A ya~</div>
       <p>Teman belajar atau bekerja. Pilih 15, 25, atau 45 menit dengan A, lalu mulai dengan B. Pranala menemani dengan kacamatanya dan musik 8-bit yang tenang; <span class="hold">◄B</span> menyalakan atau mematikan musiknya.</p>
       <p>Kalau selesai, kamu dapat 5, 10, atau 20 koin dan Pranala jadi lebih senang. <span class="hold">◄A</span> membatalkan sesi tanpa hadiah. Selama fokus, layar tidak akan tertidur.</p>
 
-      <h3>Jalan ke Desa Pranala</h3>
-      <p>Terbuka setelah Pranala dewasa, lewat <b>Ekstra &gt; Jalan</b>. <span class="hold">◄A</span> dan <span class="hold">◄B</span> untuk berjalan ke kiri dan kanan. Klik B untuk menyapa tetangga terdekat. Klik A untuk bertanya “Pulang?”, lalu B untuk pulang atau A untuk batal.</p>
-      <p>Desanya melewati Rumah Pranala, Kebun Wortel, Taman, Kedai Teh, Danau, dan Bukit. Lima tetangga tinggal di sana:</p>
+      <h3 id="desa">Jalan ke Desa Pranala</h3>
+      <p>Terbuka setelah Pranala dewasa, lewat <b>Ekstra &gt; Jalan</b>. Desanya panjang: dari rumah, sawah, dan pasar malam sampai hutan, pantai, dan bukit. Cuacanya berganti-ganti, dan kalau gerimis Pranala memakai payung daun.</p>
+      <div class="shots">
+        <img src="gambar/desa-sapa.png" width="480" height="380" loading="lazy" alt="Pranala mengobrol dengan Mbok Moo si sapi di sawah">
+        <img src="gambar/desa-pasar.png" width="480" height="380" loading="lazy" alt="Pranala di depan bianglala pasar malam bersama Bu Bebek dan Rara">
+        <img src="gambar/desa-pantai.png" width="480" height="380" loading="lazy" alt="Pranala di pantai bersama Bubu si anjing laut">
+        <img src="gambar/desa-peta.png" width="480" height="380" loading="lazy" alt="Peta desa dengan Danau sedang dipilih">
+      </div>
+      <dl class="menu">
+        <dt>Berjalan</dt><dd><span class="hold">◄A</span> ke kiri, <span class="hold">◄B</span> ke kanan. Tahan lebih lama dan Pranala berlari.</dd>
+        <dt>Menyapa &amp; bermain</dt><dd>Klik B di dekat tetangga untuk menyapa, atau di depan sebuah tempat untuk bermain di sana. Tulisan di pil B menunjukkan apa yang akan terjadi.</dd>
+        <dt>Peta</dt><dd>Klik A untuk membuka peta. A memilih tujuan, B untuk pergi. Pilihan pertama adalah pulang. <span class="hold">◄A</span> menutup peta.</dd>
+      </dl>
+
+      <h4>Yang bisa dilakukan</h4>
       <div class="scroll">
         <table>
-          <thead><tr><th>Tetangga</th><th>Di mana</th><th>Kapan ada</th></tr></thead>
+          <thead><tr><th>Tempat</th><th>Kegiatan</th></tr></thead>
           <tbody>
-            <tr><td>Momo, kelinci</td><td>Kebun Wortel</td><td>Siang &amp; sore</td></tr>
-            <tr><td>Pak Kura, kura-kura</td><td>Taman</td><td>Kapan saja</td></tr>
-            <tr><td>Bu Bebek</td><td>Kedai Teh</td><td>Siang &amp; sore</td></tr>
-            <tr><td>Ciko, anak anjing</td><td>Danau</td><td>Siang</td></tr>
-            <tr><td>Nek Hantu, burung hantu</td><td>Bukit</td><td>Malam</td></tr>
+            <tr><td>Kebun Wortel</td><td>Menyiram wortel, dapat 2 koin sekali sehari</td></tr>
+            <tr><td>Taman Bunga</td><td>Duduk sebentar, energi sedikit pulih</td></tr>
+            <tr><td>Kedai Teh</td><td>Minum teh seharga 4 koin, energi +40</td></tr>
+            <tr><td>Sawah</td><td>Main layangan</td></tr>
+            <tr><td>Danau</td><td>Memancing: tunggu tanda “!”, lalu cepat tekan B</td></tr>
+            <tr><td>Pasar Malam</td><td>Naik bianglala seharga 2 koin, buka sore dan malam</td></tr>
+            <tr><td>Hutan Jamur</td><td>Mumbul tinggi di atas jamur</td></tr>
+            <tr><td>Air Terjun</td><td>Main air, badan jadi lebih bersih</td></tr>
+            <tr><td>Pantai</td><td>Mencari kerang, dapat 3 koin sekali sehari</td></tr>
+            <tr><td>Mercusuar</td><td>Memandang laut</td></tr>
+            <tr><td>Bukit Bintang</td><td>Mengucapkan harapan ke bintang jatuh, khusus malam</td></tr>
           </tbody>
         </table>
       </div>
-      <p>Setiap tetangga punya lima hati pertemanan. Menyapa sekali sehari menambah satu hati. Di hati kedua mereka memberi 5 koin, di hati keempat makanan kesukaan mereka, dan di hati kelima 10 koin.</p>
+
+      <h4>Setiap hari ada yang baru</h4>
+      <ul>
+        <li>Delapan bintang jatuh tersebar di jalan. Lewati untuk memungutnya: 1 koin per bintang, dan bonus 10 koin kalau semuanya terkumpul.</li>
+        <li>Tetangga bertanda “!” punya titipan untuk tetangga lain. Ikuti panah di pojok layar. Kalau sampai, kamu dapat 8 koin.</li>
+        <li>Ikan pertama hari itu masuk ke Dapur. Dua ikan berikutnya dijual 3 koin. Setelah itu ikannya dilepas lagi.</li>
+      </ul>
+
+      <h4>Sepuluh tetangga</h4>
+      <p>Mereka berpindah tempat mengikuti waktu. Siang mulai pukul 06.00, sore 15.00, dan malam 18.00. Di peta terlihat siapa yang sedang ada di setiap tempat.</p>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Tetangga</th><th>Siang</th><th>Sore</th><th>Malam</th></tr></thead>
+          <tbody>
+            <tr><td>Momo, kelinci</td><td>Kebun Wortel</td><td>Kedai Teh</td><td>–</td></tr>
+            <tr><td>Pak Kura, kura-kura</td><td>Taman Bunga</td><td>Danau</td><td>Bukit Bintang</td></tr>
+            <tr><td>Bu Bebek</td><td>Kedai Teh</td><td>Kedai Teh</td><td>Pasar Malam</td></tr>
+            <tr><td>Ciko, anak anjing</td><td>Danau</td><td>Taman Bunga</td><td>–</td></tr>
+            <tr><td>Nek Hantu, burung hantu</td><td>–</td><td>–</td><td>Bukit Bintang</td></tr>
+            <tr><td>Mbok Moo, sapi</td><td>Sawah</td><td>Sawah</td><td>–</td></tr>
+            <tr><td>Kodo, katak</td><td>Air Terjun</td><td>Danau</td><td>Danau</td></tr>
+            <tr><td>Rara, rubah</td><td>Hutan Jamur</td><td>Pasar Malam</td><td>Pasar Malam</td></tr>
+            <tr><td>Loli, landak</td><td>Hutan Jamur</td><td>Hutan Jamur</td><td>Hutan Jamur</td></tr>
+            <tr><td>Bubu, anjing laut</td><td>Pantai</td><td>Pantai</td><td>Mercusuar</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Setiap tetangga punya lima hati pertemanan. Menyapa sekali sehari menambah satu hati. Di hati kedua mereka memberi 5 koin, di hati keempat makanan kesukaan mereka, dan di hati kelima 10 koin. Makin akrab, makin hangat obrolannya.</p>
     </section>
 
     <section id="surat">
@@ -271,8 +316,14 @@ Tekan A ya~</div>
       <h3>Layar saver</h3>
       <p>Setelah 5 menit tanpa tombol, layar menampilkan foto, teks, dan jam pilihanmu dengan cahaya lebih redup supaya hemat baterai. Tekan tombol apa saja untuk kembali. Di halaman Foto, A menampilkan layar saver saat itu juga.</p>
 
-      <h3>Jam</h3>
-      <p>Jam Pranala tersinkron otomatis dari internet saat WiFi menyala, dan tetap berjalan walau WiFi dimatikan. Kalau jam belum pernah tersinkron, dunia Pranala memakai harinya sendiri: satu hari berlangsung 20 menit, dari pagi sampai malam.</p>
+      <h3 id="jam">Jam</h3>
+      <p>Jam Pranala tersinkron otomatis dari internet saat WiFi menyala, dan tetap berjalan walau WiFi dimatikan. Tidak ada WiFi? Atur sendiri:</p>
+      <ol class="steps">
+        <li>Buka <b>Ekstra &gt; Setting &gt; Jam</b>.</li>
+        <li>A pindah ke kolom berikutnya: tanggal, bulan, tahun, jam, menit. B menambah angkanya, <span class="hold">◄B</span> menambah dengan cepat.</li>
+        <li>Di kolom terakhir, tekan B (Simpan). <span class="hold">◄A</span> untuk batal.</li>
+      </ol>
+      <p>Begitu WiFi tersambung, jam dari internet menggantikannya. Kalau saklar sempat dimatikan dan belum ada WiFi, atur lagi jamnya. Selama jam belum diisi, dunia Pranala memakai harinya sendiri: satu hari berlangsung 20 menit, dari pagi sampai malam.</p>
     </section>
 
     <section id="daya">
@@ -282,7 +333,8 @@ Tekan A ya~</div>
         <li>Kalau 30 menit tidak ada tombol yang ditekan dan Pranala tidak sedang dicas, ia tidur total untuk menjaga baterai. Satu menit sebelumnya muncul peringatan; tekan tombol apa saja untuk membatalkan.</li>
         <li>Untuk menyalakan lagi setelah tidur total, geser saklar ke OFF lalu ke ON.</li>
         <li>Di bawah 15% Pranala memberi tahu bahwa baterainya lemah. Kalau benar-benar habis, ia mematikan diri untuk melindungi baterai. Cas dulu, lalu geser saklar OFF dan ON.</li>
-        <li>WiFi boleh menyala dengan baterai. Saat baterai 20% atau kurang, WiFi hanya bisa menyala kalau USB-C dicolok.</li>
+        <li>WiFi boleh menyala dengan baterai. Saat baterai hampir habis (sekitar 10%), WiFi hanya bisa menyala kalau USB-C dicolok.</li>
+        <li>Kalau tidak sedang dicas, layar meredup setelah 90 detik tanpa tombol. Tekan tombol apa saja untuk menerangkannya lagi.</li>
       </ul>
       <p class="note warm">Ingin baterai lebih awet? Redupkan layar, pilih mode 1 buzzer di Suara, dan matikan WiFi kalau tidak dipakai.</p>
     </section>
@@ -292,7 +344,8 @@ Tekan A ya~</div>
       <p>Ada di <b>Ekstra &gt; Setting</b>. Semua perubahan langsung tersimpan.</p>
       <dl class="menu">
         <dt>Layar</dt><dd>A meredupkan, B menerangkan. Ada 10 tingkat kecerahan.</dd>
-        <dt>Suara</dt><dd>A memilih baris, B mengubahnya: Volume (Mati, Pelan, Sedang, Keras), Musik menu, Musik game, Buzzer (1 untuk hemat, 2 agar musik dan bunyi klik tidak saling memotong), dan Volume musik khusus mode 2 buzzer.</dd>
+        <dt>Suara</dt><dd>A memilih baris, B mengubahnya: Volume (Mati, Pelan, Sedang, Keras), Musik menu, Musik game, Buzzer (1 untuk hemat, 2 agar musik dan bunyi klik tidak saling memotong), dan Volume musik khusus mode 2 buzzer. <span class="hold">◄B</span> mengganti lagu menu. Menu, fokus, desa, dan setiap game punya tiga lagu.</dd>
+        <dt>Jam</dt><dd>Mengatur tanggal dan jam sendiri saat tidak ada WiFi. Caranya ada di <a href="#jam">Jam</a>.</dd>
         <dt>WiFi</dt><dd>Status jaringan, alamat, dan surat. A untuk setup atau ganti WiFi, B untuk menyalakan atau mematikan.</dd>
         <dt>Foto</dt><dd>Alamat halaman web dan status layar saver.</dd>
         <dt>Info</dt><dd>Tiga halaman ringkasan: perangkat, keadaan Pranala, dan kebiasaanmu bersama Pranala. A berganti halaman, B menutup.</dd>
@@ -307,6 +360,8 @@ Tekan A ya~</div>
       <details><summary>WiFi tidak mau menyala</summary><p>Baterainya sedang lemah. Colok USB-C, lalu coba nyalakan lagi.</p></details>
       <details><summary>Ganti WiFi atau WiFi rumah berubah</summary><p>Buka Setting &gt; WiFi, tekan A (Setup), lalu ulangi langkah menyambungkan WiFi.</p></details>
       <details><summary>pranala.local tidak terbuka</summary><p>Pastikan HP tersambung ke WiFi yang sama dengan Pranala dan WiFi Pranala sedang menyala. Kalau masih gagal, ketik alamat angka yang tampil di Setting &gt; Foto.</p></details>
+      <details><summary>Jamnya salah atau kosong</summary><p>Nyalakan WiFi sebentar, atau atur sendiri di Setting &gt; Jam.</p></details>
+      <details><summary>Layar tiba-tiba lebih redup</summary><p>Itu cara Pranala menghemat baterai setelah 90 detik tanpa tombol. Tekan tombol apa saja.</p></details>
       <details><summary>Menu Jalan terkunci</summary><p>Desa Pranala terbuka setelah Pranala dewasa. Rawat terus, ia sedang tumbuh.</p></details>
       <details><summary>Ikon Tidur tidak ada</summary><p>Ikon Tidur hanya muncul malam hari, pukul 20.00 sampai 05.59.</p></details>
       <details><summary>Layar terasa macet</summary><p>Tahan A dan B bersamaan 3 detik, lalu lepas. Pranala menyala ulang dan semua datanya tetap aman.</p></details>
@@ -315,7 +370,7 @@ Tekan A ya~</div>
 </div>
 
 <footer class="foot">
-  <span>Panduan untuk Pranala OS v2.5</span>
+  <span>Panduan untuk Pranala OS v2.6</span>
   <span>Dibuat dengan sayang, untuk dirawat dengan sayang.</span>
 </footer>
 

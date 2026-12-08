@@ -233,3 +233,9 @@ details p { margin: 10px 0 4px; }
   .grow b { margin-top: 0; }
   dl.menu dd { margin-left: 0; }
 }
+
+/* gambar layar desa */
+.shots { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 18px 0; }
+.shots img { display: block; width: 100%; height: auto; border-radius: 12px; border: 3px solid var(--paper); }
+main h4 { font-size: 19px; margin: 26px 0 6px; }
+@media (max-width: 480px) { .shots { gap: 8px; } }
