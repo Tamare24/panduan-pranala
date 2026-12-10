@@ -239,3 +239,18 @@ details p { margin: 10px 0 4px; }
 .shots img { display: block; width: 100%; height: auto; border-radius: 12px; border: 3px solid var(--paper); }
 main h4 { font-size: 19px; margin: 26px 0 6px; }
 @media (max-width: 480px) { .shots { gap: 8px; } }
+
+/* v2.9: gambar layar asli dengan keterangan */
+.shots figure, figure.satu, figure.pil { margin: 0; }
+.shots img, figure.satu img, figure.pil img { image-rendering: pixelated; }
+.shots figcaption, figure.satu figcaption, figure.pil figcaption { font-size: 15px; color: var(--ink-soft); margin-top: 6px; line-height: 1.4; }
+.shots.tiga { grid-template-columns: repeat(3, 1fr); }
+.shots.tiga figcaption { text-align: center; }
+.shots img.oled { border-color: #262a3a; background: #0a0c14; }
+figure.satu { max-width: 340px; margin: 18px 0; }
+figure.satu img { display: block; width: 100%; height: auto; border-radius: 12px; border: 3px solid var(--paper); }
+figure.pil { max-width: 420px; margin: 18px 0; }
+figure.pil img { display: block; width: 100%; height: auto; border-radius: 10px; }
+.kecil { font-size: 15px; color: var(--ink-soft); }
+.baru { font: 700 12px/1 var(--body); background: var(--rose); color: #fff; padding: 3px 7px; border-radius: 99px; vertical-align: 2px; margin-left: 4px; }
+@media (max-width: 560px) { .shots.tiga { grid-template-columns: 1fr 1fr; } figure.satu { max-width: none; } }
