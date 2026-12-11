@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Pixelify+Sans:wght@400..700&display=swap">
-<link rel="stylesheet" href="gaya.css?v=29">
+<link rel="stylesheet" href="gaya.css?v=30">
 </head>
 <body>
 <a class="skip" href="#isi">Langsung ke panduan</a>
@@ -93,6 +93,7 @@
         </svg>
         <div class="bubble" id="bubble" aria-live="polite">Halo!
 Tekan A ya~</div>
+        <div class="pill" id="pill" aria-hidden="true">Makan</div>
         <div class="bar" id="bar"></div>
       </div>
       <div class="oled" aria-hidden="true"><span id="oledL">Makan</span><span id="oledR">A:geser</span></div>
@@ -209,6 +210,7 @@ Tekan A ya~</div>
 
       <h3>Game</h3>
       <p>Ada enam game arcade. A untuk memilih, B untuk mulai. Setiap game memakai sedikit energi, dan Pranala menolak bermain kalau sudah terlalu lelah. Rekor tiap game tersimpan dan tampil di pojok kanan atas.</p>
+      <p class="note"><b>Baru di v2.9.1:</b> ikon menu kini tanpa tulisan di bawahnya. Nama menu yang sedang dipilih muncul di label kecil di pojok kiri bawah kamar, dan tetap tertulis lengkap di layar kecil.</p>
       <p class="note"><b>Baru di v2.9:</b> dua game baru, <b>Lari Pasar</b> dan <b>Mobil Bukit</b>. Koin yang dipungut di kedua game langsung masuk ke dompet Pranala.</p>
       <div class="shots">
   <figure><img src="gambar/layar-arcade.png" width="480" height="480" loading="lazy" alt="Halaman Arcade berisi enam kartu game, kartu Lari Pasar sedang dipilih"><figcaption><b>Arcade.</b> Enam kartu game. Kartu yang dipilih diberi bingkai kuning.</figcaption></figure>
@@ -434,13 +436,14 @@ Tekan A ya~</div>
         <dt>Jam</dt><dd>Mengatur tanggal dan jam sendiri saat tidak ada WiFi. Caranya ada di <a href="#jam">Jam</a>.</dd>
         <dt>WiFi</dt><dd>Status jaringan, alamat, dan surat. A untuk setup atau ganti WiFi, B untuk menyalakan atau mematikan.</dd>
         <dt>Foto</dt><dd>Alamat halaman web dan status layar saver.</dd>
-        <dt>Info</dt><dd>Tiga halaman ringkasan: perangkat, keadaan Pranala (termasuk rekor keenam game), dan kebiasaanmu bersama Pranala. A berganti halaman, B menutup.</dd>
+        <dt>Info</dt><dd>Empat halaman ringkasan: perangkat, keadaan Pranala (termasuk rekor keenam game), kebiasaanmu bersama Pranala, dan <b>Kesehatan</b>: hasil cek memori, penyimpanan, layar kecil, baterai, tombol, dan daya. A berganti halaman, B menutup.</dd>
       </dl>
       <div class="shots">
   <figure><img src="gambar/layar-setting.png" width="480" height="480" loading="lazy" alt="Menu Pengaturan: kartu Kecerahan Layar, ringkasan baterai, kecerahan, suara, dan jam, dengan enam ikon di bawah"><figcaption><b>Pengaturan.</b> Kartu di tengah menjelaskan menu yang dipilih.</figcaption></figure>
   <figure><img src="gambar/layar-suara.png" width="480" height="480" loading="lazy" alt="Halaman Suara: Volume, Musik menu, Musik game, Buzzer, dan Volume musik"><figcaption><b>Suara.</b> A memilih baris, B mengubahnya.</figcaption></figure>
   <figure><img src="gambar/layar-layar.png" width="480" height="480" loading="lazy" alt="Halaman Kecerahan: matahari tersenyum, 80 persen, tingkat 8 dari 10"><figcaption><b>Layar.</b> Sepuluh tingkat kecerahan.</figcaption></figure>
   <figure><img src="gambar/layar-info.png" width="480" height="480" loading="lazy" alt="Halaman Info kedua: fase, senang, energi, bersih, makanan, aksesori, dan rekor game"><figcaption><b>Info.</b> Keadaan Pranala dan rekor game.</figcaption></figure>
+  <figure><img src="gambar/layar-info-sehat.png" width="480" height="480" loading="lazy" alt="Halaman Info keempat, Kesehatan: hasil semua sehat, tanpa error, memori, simpanan, OLED, baterai, tombol, dan daya"><figcaption><b>Kesehatan.</b> Hasil cek alat dan perbaikan diri.</figcaption></figure>
 </div>
       <div class="shots">
   <figure><img class="oled" src="gambar/oled-setting.png" width="512" height="256" loading="lazy" alt="Layar kecil di Pengaturan: nama menu, meter kecerahan, dan titik posisi"><figcaption>Layar kecil di Pengaturan menampilkan ringkasan menu yang dipilih.</figcaption></figure>
@@ -465,15 +468,17 @@ Tekan A ya~</div>
       <details><summary>Ikon Tidur tidak ada</summary><p>Ikon Tidur hanya muncul malam hari, pukul 20.00 sampai 05.59.</p></details>
       <details><summary>Layar terasa macet</summary><p>Tahan A dan B bersamaan sampai muncul kotak “Reset: tahan A + B”, kira-kira 1 detik, lalu lepas. Gambarnya segar lagi dan Pranala tetap di tempatnya. Kalau belum pulih, tahan keduanya 3 detik lalu lepas supaya Pranala menyala ulang. Kalau masih diam juga, geser saklar ke OFF, lalu ON.</p></details>
       <details><summary>Pranala menyala ulang dan bilang “Tadi aku bengong”</summary><p>Pranala sempat macet, lalu memulihkan diri sendiri setelah sekitar 10 detik. Tidak perlu melakukan apa-apa, lanjutkan saja bermain.</p></details>
+      <details><summary>Pranala bilang “Tadi error lagi” atau “Mode aman dulu ya”</summary><p>Pranala macet beberapa kali berturut-turut, jadi ia memperbaiki dirinya sendiri dengan mengistirahatkan bagian yang dicurigai: WiFi otomatis, layar saver, atau keduanya (mode aman). Ini hanya berlaku sampai Pranala dinyalakan ulang. Kalau 20 menit berjalan lancar, catatan errornya dihapus. Foto, surat, koin, dan semua data tetap aman. WiFi tetap bisa dinyalakan sendiri lewat Setting, WiFi.</p></details>
+      <details><summary>Info halaman 4 menulis “cek alat: …”</summary><p>Firmware sudah dicoba diperbaiki lebih dulu. Kalau tulisan ini muncul, ada bagian perangkat keras yang perlu dilihat: <b>OLED</b> berarti layar kecil tidak menjawab (periksa sambungannya), <b>tombol A/B</b> berarti tombol tertekan terus lebih dari 1 menit, <b>daya/baterai</b> berarti tegangan sering drop (cas dulu), <b>baca baterai</b> berarti baterai tidak terbaca padahal tidak dicas, dan <b>flash</b> berarti penyimpanan foto atau data gagal diuji. Kalau Pranala sempat menyala ulang sendiri karena memorinya hampir penuh, itu bagian dari perawatan otomatis, bukan kerusakan.</p></details>
     </section>
   </main>
 </div>
 
 <footer class="foot">
-  <span>Panduan untuk Pranala OS v2.9</span>
+  <span>Panduan untuk Pranala OS v2.9.1</span>
   <span>Dibuat dengan sayang, untuk dirawat dengan sayang.</span>
 </footer>
 
-<script src="panduan.js"></script>
+<script src="panduan.js?v=30"></script>
 </body>
 </html>

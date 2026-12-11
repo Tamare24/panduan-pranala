@@ -23,9 +23,9 @@
     { key: 'ekstra', label: 'Ekstra', target: 'main', line: 'Main game\nyuk!' },
   ].filter((it) => !it.nightOnly || night);
 
-  const bar = $('bar'), bubble = $('bubble'), pet = $('pet'), oledL = $('oledL'), oledR = $('oledR');
+  const bar = $('bar'), pill = $('pill'), bubble = $('bubble'), pet = $('pet'), oledL = $('oledL'), oledR = $('oledR');
   let idx = 0;
-  bar.innerHTML = ITEMS.map((it, i) => `<div class="tab${i === 0 ? ' on' : ''}">${ICON[it.key]}<span>${it.label}</span></div>`).join('');
+  bar.innerHTML = ITEMS.map((it, i) => `<div class="tab${i === 0 ? ' on' : ''}" title="${it.label}">${ICON[it.key]}</div>`).join('');   // tanpa label: nama ada di pil
   const tabs = [...bar.children];
 
   const say = (text) => { bubble.textContent = text; };          // \n = baris kedua, seperti gelembung di Pranala
@@ -34,6 +34,7 @@
     idx = (i + ITEMS.length) % ITEMS.length;
     tabs.forEach((t, k) => t.classList.toggle('on', k === idx));
     oledL.textContent = ITEMS[idx].label;
+    pill.textContent = ITEMS[idx].label;                         // pil nama menu di pojok kiri bawah kamar
     oledR.textContent = 'B:buka';
   }
   function openItem() {
