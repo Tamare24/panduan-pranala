@@ -131,7 +131,7 @@ Tekan A ya~</div>
       <p class="kecil">Semua gambar layar di panduan ini diambil langsung dari tampilan Pranala, piksel demi piksel.</p>
       <div class="shots">
   <figure><img src="gambar/layar-kamar.png" width="480" height="480" loading="lazy" alt="Layar besar: Pranala di kamarnya dengan gelembung bicara, jam dinding, dan bilah menu di bawah"><figcaption><b>Layar besar.</b> Kamar Pranala. Bilah di bawah berisi menu; kotak yang menyala adalah pilihan saat ini.</figcaption></figure>
-  <figure><img class="oled" src="gambar/oled-kamar.png" width="512" height="256" loading="lazy" alt="Layar kecil: jam dan hari, baterai, empat meter kebutuhan, wajah Pranala, menu terpilih, dan koin"><figcaption><b>Layar kecil.</b> Jam, baterai, empat meter kebutuhan, wajah Pranala, menu terpilih, dan jumlah koin.</figcaption></figure>
+  <figure><img class="oled" src="gambar/oled-kamar.png" width="512" height="256" loading="lazy" alt="Layar kecil: jam dan hari, baterai, lima meter kebutuhan, wajah Pranala, menu terpilih, dan koin"><figcaption><b>Layar kecil.</b> Jam, baterai, lima meter kebutuhan, wajah Pranala, menu terpilih, dan jumlah koin.</figcaption></figure>
 </div>
       <p>Geser saklar ke <b>ON</b> untuk menyalakan. Saat pertama kali menyala, kamu akan menemukan Pranala kecil yang kedinginan di dalam kotak kardus. Ikuti saja petunjuk di layar, lalu Pranala resmi tinggal bersamamu.</p>
       <p>Pranala diisi daya lewat lubang <b>USB-C</b>. Selama dicas, ia tidak akan mematikan diri sendiri.</p>
@@ -154,12 +154,14 @@ Tekan A ya~</div>
 
     <section id="merawat">
       <h2>Merawat Pranala</h2>
-      <p>Pranala punya empat kebutuhan. Ikonnya tampil sebagai meter di layar kecil, dan wajah Pranala ikut berubah sesuai perasaannya.</p>
+      <p>Pranala punya lima kebutuhan. Ikonnya tampil sebagai meter di layar kecil, dan wajah Pranala ikut berubah sesuai perasaannya.</p>
+      <p class="note"><b>Baru di v3.0:</b> kebutuhan kelima, <b>Sehat</b>. Pranala bisa demam kalau lama dibiarkan kotor, lalu dirawat sampai sembuh lewat menu Rawat, obat dari Shop, dan Dokter Pomu di desa. Ikon menu juga lebih besar, layar kecil lebih rapi, Fokus bisa memakai menit sendiri, dan setelah 1 jam tidur malam Pranala beristirahat total supaya tidak menyala semalaman.</p>
       <div class="needs">
         <div class="need"><h3>Senang</h3><div class="meter"><i style="width:82%;background:#e8789a"></i></div><p>Naik saat dielus, makan, dan bermain. Turun pelan kalau ditinggal lama.</p></div>
         <div class="need"><h3>Kenyang</h3><div class="meter"><i style="width:64%;background:var(--butter)"></i></div><p>Naik saat makan, turun sedikit demi sedikit setiap menit.</p></div>
         <div class="need"><h3>Energi</h3><div class="meter"><i style="width:45%;background:var(--blue)"></i></div><p>Turun pelan di siang hari, lebih cepat di malam hari dan saat main game. Pulih saat tidur atau minum Teh Hangat.</p></div>
         <div class="need"><h3>Bersih</h3><div class="meter"><i style="width:90%;background:var(--mint)"></i></div><p>Turun pelan, lebih cepat setelah makan dan bermain. Kalau kotor muncul debu; kalau sangat kotor muncul bau dan lalat.</p></div>
+        <div class="need"><h3>Sehat</h3><div class="meter"><i style="width:76%;background:#e86a6a"></i></div><p>Turun pelan kalau Pranala lama dibiarkan sangat kotor. Di bawah 40 Pranala demam, dan sembuh lagi saat Sehat kembali 70. Pulihnya bertahap, tidak langsung.</p></div>
       </div>
 
       <div class="shots">
@@ -167,9 +169,26 @@ Tekan A ya~</div>
   <figure><img src="gambar/layar-mandi.png" width="480" height="480" loading="lazy" alt="Pranala berbusa di bak mandi, meter Bersih di atas"><figcaption><b>Mandi.</b> Tahan B untuk menggosok busa, lepas untuk membilas. Meter Bersih di atas ikut naik.</figcaption></figure>
 </div>
 
+      <h3 id="sakit">Kalau Pranala demam</h3>
+      <p>Sebelum sakit, Pranala memberi tanda: badannya gatal atau kepalanya pusing. Kalau tetap dibiarkan kotor, ia demam. Lencana suhu muncul di pojok kamar, wajahnya lesu, dan ikon <b>Rawat</b> muncul di paling depan menu utama. Selama demam, energi dan senang turun lebih cepat, dan pertumbuhan melambat.</p>
+      <p>Cara menyembuhkannya, semuanya bertahap:</p>
+      <ul>
+        <li><b>Mandi.</b> Selama Pranala bersih, Sehat naik sedikit demi sedikit.</li>
+        <li><b>Kompres</b> di menu Rawat. Gratis, dinginnya bertahan 3 menit, lalu bisa dipakai lagi.</li>
+        <li><b>Obat</b> dari Shop: Sirup Madu (6 koin, +30 Sehat selama sekitar 10 menit) dan Vitamin Buah (12 koin, +50 Sehat selama sekitar 20 menit, plus senang). Obat hanya bisa diberikan lewat Rawat saat Pranala demam.</li>
+        <li><b>Dokter Pomu</b> di Klinik Pomu, desa Mochi Mungil. Saat demam ia memeriksa dan memberi obat gratis, sekali sehari. Saat sehat ia memberi satu Vitamin Buah gratis, juga sekali sehari.</li>
+        <li><b>Tidur malam.</b> Selain memulihkan energi, tidur ikut menyembuhkan demam pelan-pelan.</li>
+      </ul>
+      <div class="shots">
+  <figure><img src="gambar/layar-kamar-demam.png" width="480" height="480" loading="lazy" alt="Pranala demam di kamar dengan kompres di dahi, lencana suhu di pojok, dan ikon Rawat di depan bilah menu"><figcaption><b>Demam.</b> Lencana suhu di pojok dan ikon Rawat di depan menu.</figcaption></figure>
+  <figure><img src="gambar/layar-rawat.png" width="480" height="480" loading="lazy" alt="Menu Rawat: suhu besar, bar Sehat, serta pilihan Kompres, Sirup Madu, dan Vitamin Buah"><figcaption><b>Rawat.</b> A memilih alat, B memakainya. Bar Sehat menunjukkan kemajuannya.</figcaption></figure>
+</div>
+
       <h3>Menu utama</h3>
       <p>Tekan A untuk menggeser, B untuk memilih.</p>
       <dl class="menu">
+        <dt id="rawat"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="6" height="14" rx="3" fill="#fffefa" stroke="#7e6470" stroke-width="1.5"/><circle cx="8" cy="18" r="4" fill="#e85a5a" stroke="#7e6470" stroke-width="1.5"/><rect x="7" y="8" width="2" height="9" fill="#e85a5a"/><path d="M15 9h6M18 6v6" stroke="#f0708e" stroke-width="2.5" stroke-linecap="round"/></svg>Rawat</dt>
+        <dd>Hanya muncul saat Pranala demam, di paling depan. Isinya Kompres, Sirup Madu, dan Vitamin Buah. A memilih, B memakai. Obat bekerja pelan-pelan, jadi biarkan Pranala istirahat sebentar. Setelah sembuh, ikon Rawat hilang sendiri.</dd>
         <dt id="makan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18a9 6 0 0 1-18 0z" fill="#ee7c72"/><circle cx="8" cy="9" r="2.5" fill="#a87250"/><circle cx="12" cy="7.5" r="2.5" fill="#b8784f"/><circle cx="16" cy="9" r="2.5" fill="#a87250"/></svg>Makan</dt>
         <dd>Membuka Dapur berisi stok makanan. A untuk memilih, B untuk menyuapi. Kalau stoknya habis, B membawamu ke Shop.</dd>
         <dt id="elus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21 3.5 12.5a5 5 0 0 1 8.5-6 5 5 0 0 1 8.5 6z" fill="#f0708e"/></svg>Elus</dt>
@@ -177,7 +196,7 @@ Tekan A ya~</div>
         <dt id="mandi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h3v6H5zM5 3h9v3H5z" fill="#aab0c4"/><rect x="11" y="5" width="10" height="4" rx="2" fill="#c4cee2"/><g fill="#6eb4e6"><circle cx="13" cy="13" r="1.4"/><circle cx="17" cy="15" r="1.4"/><circle cx="20" cy="12" r="1.4"/><circle cx="15" cy="19" r="1.4"/></g></svg>Mandi</dt>
         <dd><span class="hold">◄B</span> untuk menggosok busa, lepas untuk membilas dengan shower. <span class="hold">◄A</span> kalau sudah selesai. Saat Pranala sangat kotor, ikon Mandi diberi titik oranye.</dd>
         <dt id="tidur"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3a9 9 0 1 0 6 13A8 8 0 0 1 15 3z" fill="#f2c25a"/></svg>Tidur</dt>
-        <dd>Ikon Tidur hanya muncul malam hari, pukul 20.00 sampai 05.59. Lampu kamar meredup dan energi pulih cepat. Bangunkan dengan tombol apa saja, atau biarkan Pranala bangun sendiri saat pagi. Tidur minimal 30 menit memberi hadiah, sekali setiap malam.</dd>
+        <dd>Ikon Tidur hanya muncul malam hari, pukul 20.00 sampai 05.59. Lampu kamar meredup, energi pulih cepat, dan demam ikut membaik pelan-pelan. Bangunkan dengan tombol apa saja. Setelah 1 jam tidur, Pranala mematikan diri supaya tidak menyala semalaman; nyalakan lagi dengan menggeser saklar ke OFF lalu ON, dan Pranala bangun di kamar dengan energi penuh. Kalau sedang dicas, ia tidak mati: kedua layar dan WiFi padam, dan tombol apa saja membangunkannya. Kalau malam dan 10 menit tidak ada tombol yang ditekan, Pranala tertidur sendiri (hanya saat jamnya sudah benar). Tidur minimal 30 menit memberi hadiah, sekali setiap malam.</dd>
         <dt id="surat-menu"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2" fill="#fffefa" stroke="#7e6470" stroke-width="1.5"/><path d="M2.5 6 12 13l9.5-7" fill="none" stroke="#7e6470" stroke-width="1.5"/></svg>Surat</dt>
         <dd>Membaca surat yang datang lewat internet. Penjelasan lengkapnya ada di bagian <a href="#surat">Surat</a>.</dd>
         <dt id="ekstra"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="#f2c25a"/></svg>Ekstra</dt>
@@ -240,8 +259,8 @@ Tekan A ya~</div>
       <p class="note warm">Di Lari Pasar, A dan B cukup <b>ditekan bersama sebentar</b>. Kalau keduanya ditahan lebih dari setengah detik, muncul kotak <b>Reset</b>. Lepaskan saja sebelum 3 detik, dan tidak ada yang di-reset. Pranala baru menyala ulang kalau keduanya ditahan 3 detik.</p>
 
       <h3 id="shop">Shop</h3>
-      <p>Beli makanan dengan koin dari game dan hadiah harian. A untuk memilih, B untuk membeli. Makanan masuk ke Dapur, paling banyak 9 untuk setiap jenis.</p>
-      <figure class="satu"><img src="gambar/layar-shop.png" width="480" height="480" loading="lazy" alt="Toko Pranala: Roti Susu terpilih seharga 3 koin, efeknya kenyang +15 dan senang +2, dengan deretan makanan di bawah"><figcaption>Toko Pranala: harga, stok yang kamu punya, dan efek setiap makanan.</figcaption></figure>
+      <p>Beli makanan dengan koin dari game dan hadiah harian. A untuk memilih, B untuk membeli. Makanan masuk ke Dapur, paling banyak 9 untuk setiap jenis. Di ujung deretan ada dua obat, Sirup Madu dan Vitamin Buah, untuk disimpan sampai Pranala demam (lihat <a href="#sakit">Kalau Pranala demam</a>).</p>
+      <figure class="satu"><img src="gambar/layar-shop.png" width="480" height="480" loading="lazy" alt="Toko Pranala: Roti Susu terpilih seharga 3 koin, efeknya kenyang +15 dan senang +2, dengan deretan makanan dan dua obat di bawah"><figcaption>Toko Pranala: harga, stok yang kamu punya, dan efek setiap makanan.</figcaption></figure>
       <div class="scroll">
         <table>
           <thead><tr><th>Makanan</th><th class="num">Harga</th><th class="num">Kenyang</th><th class="num">Senang</th><th class="num">Energi</th></tr></thead>
@@ -262,19 +281,25 @@ Tekan A ya~</div>
 
       <h3>Fokus</h3>
       <p>Teman belajar atau bekerja. Pilih 15, 25, atau 45 menit dengan A, lalu mulai dengan B. Pranala menemani dengan kacamatanya dan musik 8-bit yang tenang; <span class="hold">◄B</span> menyalakan atau mematikan musiknya.</p>
+      <p>Kartu keempat, <b>sendiri</b>, untuk menit pilihanmu. Pilih kartunya lalu tekan B (Atur): A mengurangi 5 menit, B menambah 5 menit, dari 5 sampai 120 menit. <span class="hold">◄B</span> langsung memulai, <span class="hold">◄A</span> kembali ke pilihan. Menitnya tersimpan untuk lain kali.</p>
       <div class="shots">
-  <figure><img src="gambar/layar-fokus.png" width="480" height="480" loading="lazy" alt="Mode Fokus: pilihan 15, 25, dan 45 menit dengan hadiah koinnya, Pranala berkacamata membaca buku"><figcaption><b>Fokus.</b> Pilih lamanya, lalu B untuk mulai.</figcaption></figure>
-  <figure><img class="oled" src="gambar/oled-fokus.png" width="512" height="256" loading="lazy" alt="Layar kecil Mode Fokus: tiga pilihan menit dan hadiahnya"><figcaption>Layar kecil menampilkan pilihan yang sama dengan angka besar.</figcaption></figure>
+  <figure><img src="gambar/layar-fokus.png" width="480" height="480" loading="lazy" alt="Mode Fokus: kartu 15, 25, 45 menit, dan kartu sendiri, masing-masing dengan hadiah koinnya, Pranala berkacamata membaca buku"><figcaption><b>Fokus.</b> Pilih lamanya, lalu B untuk mulai.</figcaption></figure>
+  <figure><img src="gambar/layar-fokus-atur.png" width="480" height="480" loading="lazy" alt="Pengatur menit sendiri: tombol kurang, angka 40 menit, tombol tambah, dan hadiah 17 koin"><figcaption><b>Menit sendiri.</b> A kurang, B tambah, tahan B untuk mulai.</figcaption></figure>
+  <figure><img class="oled" src="gambar/oled-fokus.png" width="512" height="256" loading="lazy" alt="Layar kecil Mode Fokus: empat kotak menit, kotak keempat bergaris putus, dan hadiah koin"><figcaption>Layar kecil menampilkan empat pilihan dengan angka besar. Kotak bergaris putus adalah menit sendiri.</figcaption></figure>
+  <figure><img class="oled" src="gambar/oled-fokus-atur.png" width="512" height="256" loading="lazy" alt="Layar kecil pengatur menit: tombol kurang, 40 menit, tombol tambah, dan hadiah 17 koin"><figcaption>Saat mengatur menit sendiri, angkanya tampil besar di layar kecil.</figcaption></figure>
 </div>
-      <p>Kalau selesai, kamu dapat 5, 10, atau 20 koin dan Pranala jadi lebih senang. <span class="hold">◄A</span> membatalkan sesi tanpa hadiah. Selama fokus, layar tidak akan tertidur.</p>
+      <p>Kalau selesai, kamu dapat 5, 10, atau 20 koin dan Pranala jadi lebih senang. Untuk menit sendiri, hadiahnya 1 koin untuk setiap 2 menit setelah 5 menit pertama (40 menit = 17 koin). <span class="hold">◄A</span> membatalkan sesi tanpa hadiah. Selama fokus, layar tidak akan tertidur.</p>
 
       <h3 id="desa">Jalan ke Desa Mochi Mungil</h3>
-      <p>Terbuka setelah Pranala dewasa, lewat <b>Ekstra &gt; Jalan</b>. Desa kecil ini dimulai dari gerbang di sebelah rumah Pranala, lalu memanjang melewati kebun, alun-alun, sawah, dan pasar malam sampai hutan, pantai, dan bukit. Cuacanya berganti-ganti, dan kalau gerimis Pranala memakai payung daun.</p>
+      <p>Terbuka setelah Pranala dewasa, lewat <b>Ekstra &gt; Jalan</b>. Desa kecil ini dimulai dari gerbang di sebelah rumah Pranala, lalu memanjang melewati Klinik Pomu, kebun, alun-alun, sawah, dan pasar malam sampai hutan, pantai, dan bukit. Cuacanya berganti-ganti, dan kalau gerimis Pranala memakai payung daun.</p>
+      <p>Tepat setelah gerbang ada <b>Klinik Pomu</b>, bangunan putih beratap hijau dengan tanda tambah merah. Dokternya, <b>Dokter Pomu</b>, seekor gorila ramah berjas putih. Tekan B (Periksa) di depan klinik: kalau Pranala demam, ia diperiksa dan diberi obat gratis yang bekerja pelan-pelan; kalau sehat, Dokter Pomu memberi satu Vitamin Buah gratis. Keduanya sekali sehari.</p>
       <div class="shots">
         <img src="gambar/desa-rumah.png" width="480" height="380" loading="lazy" alt="Pranala di depan rumah Rara di Hutan Jamur, Rara berdiri di dekatnya">
         <img src="gambar/desa-sapa.png" width="480" height="380" loading="lazy" alt="Pak Kades si beruang berpeci menunjukkan Buku Misi di depan Balai Desa">
         <img src="gambar/desa-malam.png" width="480" height="380" loading="lazy" alt="Pasar malam dengan bianglala dan lampion menyala di malam hari">
-        <img src="gambar/desa-peta.png" width="480" height="380" loading="lazy" alt="Peta bergambar desa dengan jalan berkelok, rumah warga, dan Pasar Malam sedang dipilih">
+        <img src="gambar/desa-peta.png" width="480" height="380" loading="lazy" alt="Peta bergambar desa dengan jalan berkelok, rumah warga, dan Klinik Pomu sedang dipilih">
+        <img src="gambar/desa-klinik.png" width="480" height="380" loading="lazy" alt="Klinik Pomu di dekat gerbang desa: bangunan putih beratap hijau dengan tanda tambah merah, dan Dokter Pomu si gorila berjas putih di samping pintu">
+        <img src="gambar/desa-dokter.png" width="480" height="380" loading="lazy" alt="Dokter Pomu di depan klinik berkata: Sehat 100%. Hebat! Rajin mandi">
       </div>
       <dl class="menu">
         <dt>Berjalan</dt><dd><span class="hold">◄A</span> ke kiri, <span class="hold">◄B</span> ke kanan. Tahan lebih lama dan Pranala berlari.</dd>
@@ -290,6 +315,7 @@ Tekan A ya~</div>
         <table>
           <thead><tr><th>Tempat</th><th>Kegiatan</th></tr></thead>
           <tbody>
+            <tr><td>Klinik Pomu</td><td>Periksa ke Dokter Pomu: obat gratis saat demam, atau Vitamin Buah gratis saat sehat, sekali sehari</td></tr>
             <tr><td>Kebun Wortel</td><td>Menyiram wortel, dapat 2 koin sekali sehari</td></tr>
             <tr><td>Alun-alun</td><td>Duduk sebentar di bangku dekat air mancur, energi sedikit pulih</td></tr>
             <tr><td>Kedai Teh</td><td>Minum teh seharga 4 koin, energi +40</td></tr>
@@ -417,13 +443,18 @@ Tekan A ya~</div>
       <h2>Baterai &amp; daya</h2>
       <ul>
         <li>Isi daya lewat USB-C. Selama dicas, Pranala tidak mematikan diri.</li>
-        <li>Saat USB-C dicolok, layar kecil memutar animasi baterai terisi sebentar. Selama dicas, ikon baterai di pojok kanan atas ikut bergerak. Kalau layar saver sedang tampil, layar kecil tetap menampilkan status cas dan bergeser sedikit setiap menit supaya tidak membekas.</li>
+        <li>Saat USB-C dicolok, layar kecil menampilkan baterai besar yang terisi, lengkap dengan petir, persen, dan kilau kecil; saat penuh tertulis “Penuh! &lt;3”. Selama dicas, ikon baterai di pojok kanan atas ikut bergerak. Kalau layar saver sedang tampil, layar kecil tetap menampilkan baterai dan persennya di tengah, dan bergeser sedikit setiap menit supaya tidak membekas.</li>
+        <li>Malam hari, setelah 1 jam tidur, Pranala mematikan diri supaya tidak menyala semalaman. Geser saklar ke OFF lalu ON untuk menyalakannya lagi. Kalau sedang dicas, layar dan WiFi padam saja; tekan tombol apa saja untuk membangunkannya. Kalau USB-C dicabut saat layar padam, Pranala mematikan diri.</li>
         <li>Kalau 30 menit tidak ada tombol yang ditekan dan Pranala tidak sedang dicas, ia tidur total untuk menjaga baterai. Satu menit sebelumnya muncul peringatan; tekan tombol apa saja untuk membatalkan.</li>
         <li>Untuk menyalakan lagi setelah tidur total, geser saklar ke OFF lalu ke ON.</li>
         <li>Di bawah 15% Pranala memberi tahu bahwa baterainya lemah. Kalau benar-benar habis, ia mematikan diri untuk melindungi baterai. Cas dulu, lalu geser saklar OFF dan ON.</li>
         <li>WiFi boleh menyala dengan baterai. Saat baterai hampir habis (sekitar 10%), WiFi hanya bisa menyala kalau USB-C dicolok.</li>
         <li>Kalau tidak sedang dicas, layar meredup setelah 90 detik tanpa tombol. Tekan tombol apa saja untuk menerangkannya lagi.</li>
       </ul>
+      <div class="shots">
+  <figure><img class="oled" src="gambar/oled-cas.png" width="512" height="256" loading="lazy" alt="Layar kecil saat dicas: tulisan Mengisi daya, baterai besar dengan petir terisi sebagian, dan 62 persen"><figcaption>Saat USB-C dicolok, layar kecil menampilkan baterai yang terisi.</figcaption></figure>
+  <figure><img class="oled" src="gambar/oled-cas-saver.png" width="512" height="256" loading="lazy" alt="Layar kecil saat dicas selama layar saver: baterai kecil, 47 persen, dan tulisan Mengisi daya"><figcaption>Selama layar saver, status cas tetap tampil di tengah dan bergeser pelan.</figcaption></figure>
+</div>
       <p class="note warm">Ingin baterai lebih awet? Redupkan layar, pilih mode 1 buzzer di Suara, dan matikan WiFi kalau tidak dipakai.</p>
     </section>
 
@@ -436,17 +467,17 @@ Tekan A ya~</div>
         <dt>Jam</dt><dd>Mengatur tanggal dan jam sendiri saat tidak ada WiFi. Caranya ada di <a href="#jam">Jam</a>.</dd>
         <dt>WiFi</dt><dd>Status jaringan, alamat, dan surat. A untuk setup atau ganti WiFi, B untuk menyalakan atau mematikan.</dd>
         <dt>Foto</dt><dd>Alamat halaman web dan status layar saver.</dd>
-        <dt>Info</dt><dd>Empat halaman ringkasan: perangkat, keadaan Pranala (termasuk rekor keenam game), kebiasaanmu bersama Pranala, dan <b>Kesehatan</b>: hasil cek memori, penyimpanan, layar kecil, baterai, tombol, dan daya. A berganti halaman, B menutup.</dd>
+        <dt>Info</dt><dd>Empat halaman ringkasan: perangkat, keadaan Pranala (termasuk Sehat dan rekor keenam game), kebiasaanmu bersama Pranala, dan <b>Kesehatan</b>: hasil cek memori, penyimpanan, layar kecil, baterai, tombol, dan daya. A berganti halaman, B menutup.</dd>
       </dl>
       <div class="shots">
   <figure><img src="gambar/layar-setting.png" width="480" height="480" loading="lazy" alt="Menu Pengaturan: kartu Kecerahan Layar, ringkasan baterai, kecerahan, suara, dan jam, dengan enam ikon di bawah"><figcaption><b>Pengaturan.</b> Kartu di tengah menjelaskan menu yang dipilih.</figcaption></figure>
   <figure><img src="gambar/layar-suara.png" width="480" height="480" loading="lazy" alt="Halaman Suara: Volume, Musik menu, Musik game, Buzzer, dan Volume musik"><figcaption><b>Suara.</b> A memilih baris, B mengubahnya.</figcaption></figure>
   <figure><img src="gambar/layar-layar.png" width="480" height="480" loading="lazy" alt="Halaman Kecerahan: matahari tersenyum, 80 persen, tingkat 8 dari 10"><figcaption><b>Layar.</b> Sepuluh tingkat kecerahan.</figcaption></figure>
-  <figure><img src="gambar/layar-info.png" width="480" height="480" loading="lazy" alt="Halaman Info kedua: fase, senang, energi, bersih, makanan, aksesori, dan rekor game"><figcaption><b>Info.</b> Keadaan Pranala dan rekor game.</figcaption></figure>
+  <figure><img src="gambar/layar-info.png" width="480" height="480" loading="lazy" alt="Halaman Info kedua: fase, senang, energi, bersih, sehat, makanan, aksesori, dan rekor game"><figcaption><b>Info.</b> Keadaan Pranala dan rekor game.</figcaption></figure>
   <figure><img src="gambar/layar-info-sehat.png" width="480" height="480" loading="lazy" alt="Halaman Info keempat, Kesehatan: hasil semua sehat, tanpa error, memori, simpanan, OLED, baterai, tombol, dan daya"><figcaption><b>Kesehatan.</b> Hasil cek alat dan perbaikan diri.</figcaption></figure>
 </div>
       <div class="shots">
-  <figure><img class="oled" src="gambar/oled-setting.png" width="512" height="256" loading="lazy" alt="Layar kecil di Pengaturan: nama menu, meter kecerahan, dan titik posisi"><figcaption>Layar kecil di Pengaturan menampilkan ringkasan menu yang dipilih.</figcaption></figure>
+  <figure><img class="oled" src="gambar/oled-setting.png" width="512" height="256" loading="lazy" alt="Layar kecil di Pengaturan: deretan enam ikon dengan ikon Layar membesar di kotak putih, nama menu, dan meter kecerahan"><figcaption>Layar kecil di Pengaturan: ikon menu yang dipilih membesar, di bawahnya nama dan nilainya sekarang.</figcaption></figure>
   <figure><img class="oled" src="gambar/oled-suara.png" width="512" height="256" loading="lazy" alt="Layar kecil di halaman Suara: lima baris pengaturan, baris terpilih disorot"><figcaption>Di halaman Suara, baris yang dipilih disorot putih.</figcaption></figure>
 </div>
     </section>
@@ -454,7 +485,9 @@ Tekan A ya~</div>
     <section id="masalah">
       <h2>Kalau ada yang aneh</h2>
       <details><summary>Layar tiba-tiba menampilkan foto dan jam</summary><p>Itu layar saver yang muncul setelah 5 menit tanpa tombol. Tekan tombol apa saja.</p></details>
-      <details><summary>Pranala mati sendiri</summary><p>Ia tidur total setelah 30 menit tidak dipakai, atau baterainya habis. Cas lewat USB-C bila perlu, lalu geser saklar ke OFF dan ON.</p></details>
+      <details><summary>Pranala mati sendiri</summary><p>Ia tidur total setelah 30 menit tidak dipakai, sudah tidur malam selama 1 jam, atau baterainya habis. Cas lewat USB-C bila perlu, lalu geser saklar ke OFF dan ON.</p></details>
+      <details><summary>Malam hari layar gelap padahal sedang dicas</summary><p>Pranala sudah tidur 1 jam dan sedang beristirahat. Tekan tombol apa saja untuk membangunkannya.</p></details>
+      <details><summary>Pranala demam</summary><p>Biasanya karena terlalu lama dibiarkan sangat kotor. Mandikan dulu, lalu buka Rawat: pakai kompres, atau beri Sirup Madu atau Vitamin Buah dari Shop. Kalau Pranala sudah dewasa, ajak ke Klinik Pomu di desa. Sembuhnya bertahap, jadi tunggu sebentar.</p></details>
       <details><summary>Pranala tidak mau main game</summary><p>Energinya terlalu rendah. Tidurkan Pranala saat malam, atau beri Teh Hangat dari Shop.</p></details>
       <details><summary>WiFi tidak mau menyala</summary><p>Baterainya sedang lemah. Colok USB-C, lalu coba nyalakan lagi.</p></details>
       <details><summary>Ganti WiFi atau WiFi rumah berubah</summary><p>Buka Setting &gt; WiFi, tekan A (Setup), lalu ulangi langkah menyambungkan WiFi.</p></details>
@@ -475,7 +508,7 @@ Tekan A ya~</div>
 </div>
 
 <footer class="foot">
-  <span>Panduan untuk Pranala OS v2.9.1</span>
+  <span>Panduan untuk Pranala OS v3.0</span>
   <span>Dibuat dengan sayang, untuk dirawat dengan sayang.</span>
 </footer>
 
