@@ -245,7 +245,7 @@ details p { margin: 10px 0 4px; }
 main h4 { font-size: 19px; margin: 26px 0 6px; }
 @media (max-width: 480px) { .shots { gap: 8px; } }
 
-/* v2.9: gambar layar asli dengan keterangan */
+/* gambar layar asli dengan keterangan */
 .shots figure, figure.satu, figure.pil { margin: 0; }
 .shots img, figure.satu img, figure.pil img { image-rendering: pixelated; }
 .shots figcaption, figure.satu figcaption, figure.pil figcaption { font-size: 15px; color: var(--ink-soft); margin-top: 6px; line-height: 1.4; }
