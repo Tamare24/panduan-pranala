@@ -230,6 +230,7 @@ Tekan A ya~</div>
       <p>Ada enam game arcade. A untuk memilih, B untuk mulai. Setiap game memakai sedikit energi, dan Pranala menolak bermain kalau sudah terlalu lelah. Rekor tiap game tersimpan dan tampil di pojok kanan atas.</p>
       <p class="note">Ikon menu tidak bertulisan. Nama menu yang sedang dipilih muncul di label kecil di pojok kiri bawah kamar, dan tetap tertulis lengkap di layar kecil.</p>
       <p class="note">Koin yang dipungut di <b>Lari Pasar</b> dan <b>Mobil Bukit</b> langsung masuk ke dompet Pranala.</p>
+      <p class="note">Setiap hari, 150 koin pertama dari game diberikan penuh: 1 koin untuk setiap poin. Sesudah itu, game memberi 1 koin untuk setiap 3 poin, sampai hitungannya mulai lagi keesokan harinya. Koin harian, misi desa, dan Mode Fokus tidak ikut dibatasi.</p>
       <div class="shots">
   <figure><img src="gambar/layar-arcade.png" width="480" height="480" loading="lazy" alt="Halaman Arcade berisi enam kartu game, kartu Lari Pasar sedang dipilih"><figcaption><b>Arcade.</b> Enam kartu game. Kartu yang dipilih diberi bingkai kuning.</figcaption></figure>
   <figure><img class="oled" src="gambar/oled-arcade.png" width="512" height="256" loading="lazy" alt="Layar kecil Arcade: nama game, cara main singkat, rekor, dan titik posisi kartu"><figcaption>Layar kecil menampilkan cara main singkat dan rekornya.</figcaption></figure>
@@ -276,9 +277,29 @@ Tekan A ya~</div>
         </table>
       </div>
 
+      <h3 id="butik">Butik Mia</h3>
+      <p>Tekan A terus melewati obat, dan toko berganti menjadi <b>Butik Mia</b> berisi enam baju untuk Pranala. B membeli baju yang dipilih dan langsung memakainya. Baju yang sudah kamu punya tidak perlu dibeli lagi: B memakainya, dan B sekali lagi melepasnya. Pranala di pojok butik ikut mencoba baju yang sedang dipilih, dan baju bisa dipadukan dengan aksesori dari Warp.</p>
+      <div class="shots">
+  <figure><img src="gambar/layar-butik.png" width="480" height="480" loading="lazy" alt="Butik Mia: tenda merah muda, Overall Jeans terpilih seharga 90 koin, deretan enam baju dengan harga, tanda ok untuk baju yang sudah dimiliki dan on untuk yang dipakai, Pranala berhoodie di pojok"><figcaption>Butik Mia. Label emas adalah harga, <b>ok</b> berarti sudah punya, <b>on</b> sedang dipakai.</figcaption></figure>
+  <figure><img class="oled" src="gambar/oled-butik.png" width="512" height="256" loading="lazy" alt="Layar kecil Butik Mia: nama baju, koin, harga, dan arti tombol B"><figcaption>Layar kecil menunjukkan harga dan arti tombol B saat itu.</figcaption></figure>
+</div>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Baju</th><th class="num">Harga</th></tr></thead>
+          <tbody>
+            <tr><td>Kaus Garis</td><td class="num">40 koin</td></tr>
+            <tr><td>Hoodie Awan</td><td class="num">70 koin</td></tr>
+            <tr><td>Overall Jeans</td><td class="num">90 koin</td></tr>
+            <tr><td>Jas Hujan</td><td class="num">120 koin</td></tr>
+            <tr><td>Sweater Rajut</td><td class="num">160 koin</td></tr>
+            <tr><td>Jaket Astronot</td><td class="num">250 koin</td></tr>
+          </tbody>
+        </table>
+      </div>
+
       <h3>Warp</h3>
-      <p>Warp dijaga <b>Zara</b> si zebra, yang juga tinggal di Menara Warp di ujung desa. Satu kali warp seharga 10 koin dan memberi aksesori acak untuk Pranala: Pita Pink, Kacamata Retro, Mahkota Emas, Headset, Topi Kucing, Bunga di Kepala, atau Syal Pelangi. Mahkota Emas dan Syal Pelangi paling langka.</p>
-      <figure class="satu"><img src="gambar/layar-warp.png" width="480" height="480" loading="lazy" alt="Warp Zara: Zara si zebra dan Pranala di atas awan di bawah langit berbintang, deretan aksesori yang belum ditemukan di bawah"><figcaption>Warp Zara. Kotak bertanda tanya adalah aksesori yang belum kamu temukan.</figcaption></figure>
+      <p>Warp dijaga <b>Zara</b> si zebra, yang juga tinggal di Menara Warp di ujung desa. Satu kali warp seharga 10 koin dan memberi satu dari dua belas aksesori acak untuk Pranala: Pita Pink, Kacamata Retro, Mahkota Emas, Headset, Topi Kucing, Bunga di Kepala, Syal Pelangi, Kacamata Hitam, Bando Kelinci, Topi Koki, Antena Alien, atau Topi Penyihir. Mahkota Emas, Syal Pelangi, dan Topi Penyihir paling langka.</p>
+      <figure class="satu"><img src="gambar/layar-warp.png" width="480" height="480" loading="lazy" alt="Warp Zara: Zara si zebra dan Pranala berhoodie dan bando kelinci di atas awan di bawah langit berbintang, dua baris koleksi aksesori di bawah dengan tanda tanya untuk yang belum ditemukan"><figcaption>Warp Zara. Kotak bertanda tanya adalah aksesori yang belum kamu temukan.</figcaption></figure>
       <p>Kalau hasilnya kosong atau barang yang sudah kamu punya, 5 koin kembali. Lima bintang di pojok adalah jaminan: setelah empat kali warp tanpa barang baru, warp kelima pasti memberi barang baru. Tombol A di halaman Warp mengganti aksesori yang sedang dipakai.</p>
 
       <h3>Fokus</h3>
