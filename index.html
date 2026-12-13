@@ -160,7 +160,7 @@ Tekan A ya~</div>
         <div class="need"><h3>Kenyang</h3><div class="meter"><i style="width:64%;background:var(--butter)"></i></div><p>Naik saat makan, turun sedikit demi sedikit setiap menit.</p></div>
         <div class="need"><h3>Energi</h3><div class="meter"><i style="width:45%;background:var(--blue)"></i></div><p>Turun pelan di siang hari, lebih cepat di malam hari dan saat main game. Pulih saat tidur atau minum Teh Hangat.</p></div>
         <div class="need"><h3>Bersih</h3><div class="meter"><i style="width:90%;background:var(--mint)"></i></div><p>Turun setiap 2 menit di rumah, dua kali lebih cepat di desa, dan tiga kali lebih cepat saat main game. Jalan-jalan di desa, makan, dan selesai bermain membuatnya lebih kotor lagi. Kalau kotor muncul debu; kalau sangat kotor muncul bau dan lalat.</p></div>
-        <div class="need"><h3>Sehat</h3><div class="meter"><i style="width:76%;background:#e86a6a"></i></div><p>Turun kalau Pranala dibiarkan kotor atau lapar, dan lebih cepat kalau sangat kotor. Kalau bersih dan kenyang, Sehat naik lagi. Di bawah 40 Pranala demam, dan sembuh lagi saat Sehat kembali 70. Pulihnya bertahap, tidak langsung.</p></div>
+        <div class="need"><h3>Sehat</h3><div class="meter"><i style="width:76%;background:#e86a6a"></i></div><p>Turun kalau Pranala dibiarkan kotor atau lapar, dan lebih cepat kalau sangat kotor. Makan saat badannya sangat kotor membuat perutnya mules dan Sehat turun 5. Kalau bersih dan kenyang, Sehat naik lagi. Di bawah 50 Pranala demam, dan sembuh lagi saat Sehat kembali 70. Pulihnya bertahap, tidak langsung.</p></div>
       </div>
 
       <div class="shots">
@@ -259,10 +259,10 @@ Tekan A ya~</div>
       <p class="note warm">Di Lari Pasar, A dan B cukup <b>ditekan bersama sebentar</b>. Kalau keduanya ditahan lebih dari setengah detik, muncul kotak <b>Reset</b>. Lepaskan saja sebelum 3 detik, dan tidak ada yang di-reset. Pranala baru menyala ulang kalau keduanya ditahan 3 detik.</p>
 
       <h3 id="shop">Shop</h3>
-      <p>Toko ini milik <b>Mia</b> si keledai; Mia juga berjaga di Toko Mia di desa. Beli makanan dengan koin dari game dan hadiah harian. A untuk memilih, B untuk membeli. Makanan masuk ke Dapur, paling banyak 9 untuk setiap jenis. Di ujung deretan ada dua obat, Sirup Madu dan Vitamin Buah; saat obat dipilih, tokonya berganti menjadi pojok <b>Klinik Pomu</b> bersama Dokter Pomu. Obat disimpan sampai Pranala demam (lihat <a href="#sakit">Kalau Pranala demam</a>).</p>
+      <p>Toko ini milik <b>Mia</b> si keledai; Mia juga berjaga di Toko Mia di desa. Belanja dengan koin dari game dan hadiah harian. Toko punya tiga kategori: <b>Makanan</b>, <b>Obat</b>, dan <b>Busana</b>. A memilih barang di kategori yang sedang dibuka, B membeli, dan <b>tahan B</b> pindah ke kategori berikutnya. Makanan masuk ke Dapur, paling banyak 9 untuk setiap jenis. Kategori Obat berisi Sirup Madu dan Vitamin Buah, dijual di pojok <b>Klinik Pomu</b> bersama Dokter Pomu. Obat disimpan sampai Pranala demam (lihat <a href="#sakit">Kalau Pranala demam</a>).</p>
       <div class="shots">
-  <figure><img src="gambar/layar-shop.png" width="480" height="480" loading="lazy" alt="Toko Mia: Mia si keledai di balik meja, Roti Susu terpilih seharga 3 koin, efeknya kenyang +15 dan senang +2, dengan deretan makanan dan dua obat di bawah"><figcaption>Toko Mia: harga, stok yang kamu punya, dan efek setiap makanan.</figcaption></figure>
-  <figure><img src="gambar/layar-shop-obat.png" width="480" height="480" loading="lazy" alt="Pojok Klinik Pomu di toko: tenda hijau bertanda tambah, Dokter Pomu, dan Sirup Madu terpilih seharga 6 koin"><figcaption>Saat obat dipilih, tokonya menjadi pojok Klinik Pomu.</figcaption></figure>
+  <figure><img src="gambar/layar-shop.png" width="480" height="480" loading="lazy" alt="Toko Mia: Mia si keledai di balik meja, Roti Susu terpilih seharga 3 koin, efeknya kenyang +15 dan senang +2, dengan deretan lima makanan di bawah"><figcaption>Toko Mia: harga, stok yang kamu punya, dan efek setiap makanan.</figcaption></figure>
+  <figure><img src="gambar/layar-shop-obat.png" width="480" height="480" loading="lazy" alt="Pojok Klinik Pomu di toko: tenda hijau bertanda tambah, Dokter Pomu, dan Sirup Madu terpilih seharga 6 koin"><figcaption>Kategori Obat dijual di pojok Klinik Pomu.</figcaption></figure>
 </div>
       <div class="scroll">
         <table>
@@ -278,7 +278,7 @@ Tekan A ya~</div>
       </div>
 
       <h3 id="butik">Butik Mia</h3>
-      <p>Tekan A terus melewati obat, dan toko berganti menjadi <b>Butik Mia</b> berisi enam baju untuk Pranala. B membeli baju yang dipilih dan langsung memakainya. Baju yang sudah kamu punya tidak perlu dibeli lagi: B memakainya, dan B sekali lagi melepasnya. Pranala di pojok butik ikut mencoba baju yang sedang dipilih, dan baju bisa dipadukan dengan aksesori dari Warp.</p>
+      <p>Tahan B di toko sampai kategori Busana terbuka: <b>Butik Mia</b> berisi enam baju untuk Pranala. B membeli baju yang dipilih dan langsung memakainya. Baju yang sudah kamu punya tidak perlu dibeli lagi: B memakainya, dan B sekali lagi melepasnya. Pranala di pojok butik ikut mencoba baju yang sedang dipilih, dan baju bisa dipadukan dengan aksesori dari Warp.</p>
       <div class="shots">
   <figure><img src="gambar/layar-butik.png" width="480" height="480" loading="lazy" alt="Butik Mia: tenda merah muda, Overall Jeans terpilih seharga 90 koin, deretan enam baju dengan harga, tanda ok untuk baju yang sudah dimiliki dan on untuk yang dipakai, Pranala berhoodie di pojok"><figcaption>Butik Mia. Label emas adalah harga, <b>ok</b> berarti sudah punya, <b>on</b> sedang dipakai.</figcaption></figure>
   <figure><img class="oled" src="gambar/oled-butik.png" width="512" height="256" loading="lazy" alt="Layar kecil Butik Mia: nama baju, koin, harga, dan arti tombol B"><figcaption>Layar kecil menunjukkan harga dan arti tombol B saat itu.</figcaption></figure>
