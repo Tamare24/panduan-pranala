@@ -1,6 +1,7 @@
 // Kejutan ulang tahun Pranala
 // gelap -> lilin & lagu 8-bit -> tiup -> pesta -> kunci (AES-GCM + PBKDF2) -> amplop -> surat diketik
-// -> foto muncul satu per satu & berpindah sendiri -> semua kenangan. Lagu: file milik pengirim (ikut terkunci) di piringan vinyl.
+// -> foto per bab (bulan): polaroid jatuh ke meja, "dicuci", menumpuk; latar ikut warna foto -> semua foto membentuk hati.
+// Lagu: file milik pengirim (ikut terkunci) di piringan vinyl. Kunci bisa berupa jawaban pertanyaan (lihat rapikanJawaban).
 (() => {
   const $ = (id) => document.getElementById(id);
   const tenang = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -150,6 +151,7 @@
   let hatiTimer = 0;
   function ganti(id) {
     document.querySelectorAll('.adegan').forEach((s) => { s.hidden = s.id !== id; });
+    document.body.classList.toggle('mode-foto', id === 'a-foto');
     window.scrollTo(0, 0);
     clearInterval(hatiTimer);
     if (!tenang && ['a-amplop', 'a-surat', 'a-foto', 'a-akhir'].includes(id)) hatiTimer = setInterval(hati, 1600);
@@ -302,7 +304,18 @@
       const r = await fetch('kenangan.dat', { cache: 'no-store' });
       if (!r.ok) throw new Error('tidak ada');
       berkas = bacaBerkas(await r.arrayBuffer());
-      if (berkas.petunjuk) { $('petunjuk').textContent = 'Petunjuk: ' + berkas.petunjuk; $('petunjuk').hidden = false; }
+      if (berkas.petunjuk) {                                      // kunci berupa pertanyaan/petunjuk: jawabannya boleh terlihat saat diketik
+        const tanya = /\?\s*$/.test(berkas.petunjuk);
+        $('judul-kunci').textContent = tanya ? 'Jawab dulu, ya' : 'Hadiah ini terkunci';
+        $('pengantar-kunci').textContent = 'Isinya surat, lagu, dan foto-foto kenangan kita. ' +
+          (tanya ? 'Pranala mau tanya satu hal dulu.' : 'Ini petunjuk sandinya dari Pranala:');
+        $('petunjuk').textContent = berkas.petunjuk;
+        $('petunjuk').classList.add('tanya');
+        $('petunjuk').hidden = false;
+        $('label-sandi').textContent = tanya ? 'Jawabanmu' : 'Sandi';
+        $('sandi').type = 'text';
+        $('sandi').placeholder = tanya ? 'ketik jawabannya' : 'ketik sandinya';
+      }
       $('sandi').focus();
     } catch (_) {
       $('salah').textContent = 'Hadiahnya masih dibungkus. Coba buka lagi nanti ya.';
@@ -310,6 +323,22 @@
     }
   }
   const b64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+  // Jawaban dirapikan sebelum jadi kunci (SAMA dengan alat/kunci-foto.js): huruf kecil, spasi rapi,
+  // angka diambil dari teks ("19 tahun" -> "19"), angka dalam kata juga dikenali ("sembilan belas" -> "19").
+  const SATUAN = { nol: 0, satu: 1, dua: 2, tiga: 3, empat: 4, lima: 5, enam: 6, tujuh: 7, delapan: 8, sembilan: 9 };
+  function rapikanJawaban(s) {
+    s = String(s).normalize('NFKC').toLowerCase().replace(/\s+/g, ' ').trim();
+    const d = s.match(/\d+/);
+    if (d) return String(parseInt(d[0], 10));
+    const u = '(dua|tiga|empat|lima|enam|tujuh|delapan|sembilan)', m1 = s.match(new RegExp('\\b' + u + ' ?belas\\b')),
+      m2 = s.match(new RegExp('\\b' + u + ' ?puluh(?: (satu|dua|tiga|empat|lima|enam|tujuh|delapan|sembilan))?\\b'));
+    if (m1) return String(10 + SATUAN[m1[1]]);
+    if (/\bsebelas\b/.test(s)) return '11';
+    if (m2) return String(SATUAN[m2[1]] * 10 + (m2[2] ? SATUAN[m2[2]] : 0));
+    if (/\bsepuluh\b/.test(s)) return '10';
+    const m3 = s.match(/\b(nol|satu|dua|tiga|empat|lima|enam|tujuh|delapan|sembilan)\b/);
+    return m3 ? String(SATUAN[m3[1]]) : s;
+  }
   async function bukaIsi(sandi) {
     const dasar = await crypto.subtle.importKey('raw', new TextEncoder().encode(sandi), 'PBKDF2', false, ['deriveKey']);
     const kunci = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b64(berkas.salt), iterations: berkas.iter, hash: 'SHA-256' },
@@ -317,19 +346,28 @@
     const polos = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(berkas.iv) }, kunci, berkas.isi);
     return JSON.parse(new TextDecoder().decode(polos));
   }
-  let isi = null;
+  let isi = null, salahKe = -1;
   $('f-kunci').addEventListener('submit', async (e) => {
     e.preventDefault();
     if (!berkas) return;
     const btn = $('b-buka');
     btn.disabled = true; btn.textContent = 'membuka...';
     $('salah').textContent = '';
+    const kartu = $('f-kunci');
+    kartu.classList.remove('goyang');
     try {
-      isi = await bukaIsi($('sandi').value.trim());
+      isi = await bukaIsi(rapikanJawaban($('sandi').value));
+      $('ascii-ngintip').innerHTML = wajah({ mata: '^', pipi: '//', baris: 5 });
+      kartu.classList.add('benar');
+      btn.textContent = 'benar!';
+      await tidur(1000);
       keAmplop();
     } catch (_) {
+      salahKe++;
       $('ascii-ngintip').innerHTML = wajah({ mata: 'o', pipi: '  ', mulut: '-', lirik: -1, baris: 5 });
-      $('salah').textContent = 'Sandinya belum cocok. Coba lagi ya.';
+      $('salah').textContent = berkas.petunjuk ? ['Hmm, bukan itu. Coba lagi ya~', 'Belum cocok. Pelan-pelan saja~', 'Coba sekali lagi, ya'][salahKe % 3]
+        : 'Sandinya belum cocok. Coba lagi ya.';
+      void kartu.offsetWidth; kartu.classList.add('goyang');
       btn.disabled = false; btn.textContent = 'buka';
       $('sandi').select();
     }
@@ -410,40 +448,152 @@
     mulaiFoto();
   }
 
-  // =================== 7. foto satu per satu, berpindah sendiri ===================
-  const DURASI = 5200;
-  let fIdx = -1, fJeda = false, fTimer = 0, fAktif = null, fToken = 0;
+  // =================== 7. kenangan: bab per bulan, polaroid jatuh ke meja lalu "dicuci" ===================
+  const BULAN = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+  const SINGKAT = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+  const DURASI = 4400;                                            // foto diam setelah judulnya selesai diketik
+  const SISA_TUMPUK = 3;                                          // foto lama yang masih terlihat menumpuk di meja
+  let fIdx = -1, fJeda = false, fTimer = 0, fAktif = null, fToken = 0, babAktif = null, geserTadi = false;
   const daftar = () => (isi && isi.foto) || [];
-  function progres() {
-    const n = daftar().length, lebar = 16, isiBar = Math.round(((fIdx + 1) / n) * lebar);
-    $('progres').textContent = '[' + '='.repeat(Math.max(0, isiBar - 1)) + (isiBar ? '>' : '') + '-'.repeat(lebar - isiBar) + ']  ' +
-      String(fIdx + 1).padStart(2, '0') + ' / ' + String(n).padStart(2, '0');
+  const meja = $('tumpukan'), pita = $('pita');
+  const bulanDari = (f) => (f.iso || '').slice(0, 7);
+  const namaBab = (f) => { const [y, m] = (f.iso || '').split('-'); return y ? BULAN[+m - 1] + ' ' + y : 'kenangan kita'; };
+  function progres() { $('progres').textContent = String(fIdx + 1).padStart(2, '0') + ' / ' + String(daftar().length).padStart(2, '0'); }
+  let suasanaKe = 0;                                              // latar ikut warna foto: foto yang sama, besar & sangat buram
+  function suasana(src) {
+    const img = $('suasana').children;
+    suasanaKe ^= 1;
+    img[suasanaKe].src = src;
+    img[suasanaKe].classList.add('aktif');
+    img[suasanaKe ^ 1].classList.remove('aktif');
   }
-  async function tampilFoto(i) {
-    const f = daftar()[i];
+  function bangunPita() {
+    pita.innerHTML = '';
+    let bln = '';
+    daftar().forEach((f, i) => {
+      if (bulanDari(f) && bulanDari(f) !== bln) {
+        bln = bulanDari(f);
+        const s = document.createElement('span');
+        s.className = 'pita-bulan'; s.textContent = SINGKAT[+bln.slice(5) - 1]; s.setAttribute('aria-hidden', 'true');
+        pita.appendChild(s);
+      }
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'pita-foto'; b.dataset.i = i;
+      b.setAttribute('aria-label', 'Foto ' + (i + 1) + ': ' + (f.ket || ''));
+      b.innerHTML = '<img alt="">';
+      b.firstChild.src = f.src;
+      b.addEventListener('click', () => tampilFoto(i, true));
+      pita.appendChild(b);
+    });
+  }
+  function sorotPita(i) {
+    let aktif = null;
+    pita.querySelectorAll('.pita-foto').forEach((b) => {
+      const k = +b.dataset.i;
+      b.classList.toggle('aktif', k === i); b.classList.toggle('lewat', k < i);
+      if (k === i) aktif = b;
+    });
+    if (aktif) pita.scrollTo({ left: aktif.offsetLeft - pita.clientWidth / 2 + aktif.offsetWidth / 2, behavior: tenang ? 'auto' : 'smooth' });
+  }
+  function sapuMeja() {                                           // bab baru: meja dibersihkan, foto lama meluncur keluar
+    meja.querySelectorAll('.polaroid').forEach((p, k) => {
+      p.classList.remove('masuk', 'tumpuk');
+      p.style.setProperty('--px', ((k % 2 ? 1 : -1) * acak(70, 110)).toFixed(0) + 'vw');
+      p.style.setProperty('--pr', acak(-30, 30).toFixed(0) + 'deg');
+      p.classList.add('pergi');
+      setTimeout(() => p.remove(), 950);
+    });
+    fAktif = null;
+  }
+  function keTumpukan(p) {
+    p.classList.remove('masuk');
+    p.style.setProperty('--px', acak(-36, 36).toFixed(0) + 'px');
+    p.style.setProperty('--py', acak(-24, 18).toFixed(0) + 'px');
+    p.style.setProperty('--pr', acak(-13, 13).toFixed(1) + 'deg');
+    p.classList.add('tumpuk');
+    const t = [...meja.querySelectorAll('.polaroid.tumpuk:not(.pudar)')];
+    t.slice(0, Math.max(0, t.length - SISA_TUMPUK)).forEach((q) => { q.classList.add('pudar'); setTimeout(() => q.remove(), 750); });
+  }
+  function percik(fig, banyak) {                                  // bintang & hati kecil memercik saat foto mendarat
+    if (tenang) return;
+    const r = fig.getBoundingClientRect(), m = meja.getBoundingClientRect(), n = banyak ? 26 : 12;
+    const cx = r.left + r.width / 2 - m.left, cy = r.top + r.height / 2 - m.top, rad = Math.max(r.width, r.height) * 0.6;
+    for (let k = 0; k < n; k++) {
+      const s = document.createElement('span'), a = (k / n) * Math.PI * 2 + acak(-0.2, 0.2), d = rad * acak(0.85, 1.3);
+      s.className = 'percik';
+      s.textContent = banyak ? pilih(['♥', '♥', '<3', '♡', '✦']) : pilih(['✦', '*', '+', '✧', '♥', '.']);
+      s.style.cssText = `left:${cx}px;top:${cy}px;--c:${pilih(WARNA)};--tx:${(Math.cos(a) * d).toFixed(0)}px;--ty:${(Math.sin(a) * d).toFixed(0)}px;--s:${acak(0.8, 1.6).toFixed(2)}`;
+      meja.appendChild(s);
+      setTimeout(() => s.remove(), 1300);
+    }
+  }
+  async function tampilBab(f, token) {
+    if (tenang) return;                                           // gerak dikurangi: tanpa kartu bab (judul bulan tetap di atas)
+    const el = $('bab'), [y, m] = f.iso.split('-');
+    el.querySelector('.bab-bulan').textContent = BULAN[+m - 1];
+    el.querySelector('.bab-tahun').textContent = y;
+    el.hidden = false;
+    el.classList.remove('main'); void el.offsetWidth; el.classList.add('main');
+    await tidur(2100);
+    if (token === fToken) el.hidden = true;
+  }
+  function ukurBingkai(fig) {
+    const img = fig.querySelector('img'), w0 = img.naturalWidth || 4, h0 = img.naturalHeight || 3;
+    const maxW = Math.min(Math.min(meja.clientWidth - 32, 640) * 0.86, 460), maxH = Math.max(120, meja.clientHeight - 100);
+    const k = Math.min(maxW / w0, maxH / h0), w = Math.round(w0 * k), h = Math.round(h0 * k);
+    fig.querySelector('.bingkai').style.cssText = `width:${w}px;height:${h}px`;
+    fig.querySelector('figcaption').style.maxWidth = w + 'px';
+  }
+  async function tampilFoto(i, manual) {
+    const L = daftar(), f = L[i];
     if (!f) return;
-    fIdx = i; progres();
     const token = ++fToken;
     clearTimeout(fTimer);
-    const fig = document.createElement('figure');
+    $('bab').hidden = true;
+    fIdx = i; progres(); sorotPita(i);
+    $('bab-kecil').textContent = namaBab(f);
+    if (bulanDari(f) !== babAktif) {                              // bulan baru = bab baru
+      const adaFoto = !!meja.querySelector('.polaroid');
+      babAktif = bulanDari(f);
+      sapuMeja();
+      if (!manual && f.iso) {
+        if (adaFoto) await tidur(500);
+        if (token !== fToken) return;
+        await tampilBab(f, token);
+        if (token !== fToken) return;
+      }
+    } else if (fAktif) { keTumpukan(fAktif); fAktif = null; }
+    const fig = document.createElement('figure'), kiri = i % 2 === 0;
     fig.className = 'polaroid masuk';
-    fig.style.setProperty('--r', ((i % 2 ? 1 : -1) * (1.2 + ((i * 7) % 4))) + 'deg');
-    fig.innerHTML = '<span class="selotip"></span><img alt=""><figcaption><span class="ket"></span><span class="tgl"></span></figcaption>';
+    fig.style.setProperty('--r', ((kiri ? -1 : 1) * acak(1.5, 4.5)).toFixed(1) + 'deg');
+    fig.style.setProperty('--dx', ((kiri ? -1 : 1) * acak(8, 22)).toFixed(0) + 'vw');
+    fig.innerHTML = '<span class="selotip"></span><div class="bingkai"><img alt=""><span class="kilau"></span><span class="stempel"></span></div>' +
+      '<figcaption><span class="ket"></span></figcaption>';
     const img = fig.querySelector('img');
     img.src = f.src; img.alt = f.ket || 'Foto kenangan';
-    fig.addEventListener('click', jedaLanjut);
-    if (fAktif) { const lama = fAktif; lama.classList.remove('masuk'); lama.classList.add('keluar'); setTimeout(() => lama.remove(), 850); }
-    $('tumpukan').appendChild(fig);
-    fAktif = fig;
-    await tidur(500);
-    await ketik(fig.querySelector('.ket'), f.ket || '', 45);
+    try { await img.decode(); } catch (_) {}
     if (token !== fToken) return;
-    fig.querySelector('.tgl').textContent = f.tgl || '';
-    jadwal();
+    ukurBingkai(fig);
+    const z0 = i % 3 === 1 ? 1.14 : 1.02, z1 = i % 3 === 1 ? 1.02 : 1.14;    // gerak pelan: zoom masuk / keluar bergantian
+    const gx = acak(-3, 3).toFixed(1), gy = acak(-3, 3).toFixed(1);
+    img.style.setProperty('--kb0', `scale(${z0}) translate(${-gx}%, ${-gy}%)`);
+    img.style.setProperty('--kb1', `scale(${z1}) translate(${gx}%, ${gy}%)`);
+    if (f.iso) fig.querySelector('.stempel').textContent = "'" + f.iso.slice(2, 4) + ' ' + f.iso.slice(5, 7) + ' ' + f.iso.slice(8, 10);
+    fig.addEventListener('click', () => { if (geserTadi) { geserTadi = false; return; } jedaLanjut(); });
+    meja.appendChild(fig);
+    fAktif = fig;
+    suasana(f.src);
+    const terakhir = i === L.length - 1;
+    await tidur(tenang ? 0 : 900);
+    if (token !== fToken) return;
+    percik(fig, terakhir);
+    await ketik(fig.querySelector('.ket'), f.ket || '', 55);
+    if (token !== fToken) return;
+    jadwal(terakhir ? DURASI * 1.6 : DURASI);
   }
-  function jadwal() { clearTimeout(fTimer); if (!fJeda) fTimer = setTimeout(maju, DURASI); }
+  function jadwal(ms) { clearTimeout(fTimer); if (!fJeda) fTimer = setTimeout(maju, ms || DURASI); }
   function maju() {
-    if (fIdx + 1 >= daftar().length) { clearTimeout(fTimer); keAkhir(); return; }
+    if (fIdx + 1 >= daftar().length) { keAkhir(); return; }
     tampilFoto(fIdx + 1);
   }
   function jedaLanjut() {
@@ -454,39 +604,80 @@
   }
   function mulaiFoto() {
     ganti('a-foto');
-    fJeda = false; $('b-jeda').textContent = '[ || ]';
-    if (fAktif) { fAktif.remove(); fAktif = null; }
-    fIdx = -1;
+    fJeda = true; jedaLanjut();
+    clearTimeout(fTimer);
+    meja.querySelectorAll('.polaroid, .percik').forEach((p) => p.remove());
+    fAktif = null; babAktif = null; fIdx = -1;
+    bangunPita();
     tampilFoto(0);
   }
-  $('b-maju').addEventListener('click', () => { if (fIdx + 1 < daftar().length) tampilFoto(fIdx + 1); else keAkhir(); });
-  $('b-mundur').addEventListener('click', () => { if (fIdx > 0) tampilFoto(fIdx - 1); });
+  $('b-maju').addEventListener('click', () => { if (fIdx + 1 < daftar().length) tampilFoto(fIdx + 1, true); else keAkhir(); });
+  $('b-mundur').addEventListener('click', () => { if (fIdx > 0) tampilFoto(fIdx - 1, true); });
   $('b-jeda').addEventListener('click', jedaLanjut);
+  let sx = null;                                                   // geser foto ke kiri/kanan di HP
+  meja.addEventListener('pointerdown', (e) => { sx = e.clientX; });
+  meja.addEventListener('pointerup', (e) => {
+    if (sx === null) return;
+    const dx = e.clientX - sx; sx = null;
+    if (Math.abs(dx) > 45) { geserTadi = true; setTimeout(() => { geserTadi = false; }, 400); $(dx < 0 ? 'b-maju' : 'b-mundur').click(); }
+  });
+  addEventListener('keydown', (e) => {
+    if ($('a-foto').hidden || e.target.closest('input, textarea')) return;
+    if (e.key === 'ArrowRight') $('b-maju').click();
+    else if (e.key === 'ArrowLeft') $('b-mundur').click();
+    else if (e.key === ' ' && !e.target.closest('button')) { e.preventDefault(); jedaLanjut(); }
+  });
+  addEventListener('resize', () => { if (fAktif && !$('a-foto').hidden) ukurBingkai(fAktif); });
 
-  // =================== 8. semua kenangan ===================
-  let galeriJadi = false;
+  // =================== 8. semua kenangan: foto-foto terbang membentuk hati, urut waktu ===================
+  function titikHati(n) {                                         // n titik berjarak sama di sepanjang garis hati: mulai kanan lekuk atas, berputar, berakhir kiri lekuk
+    const P = [];
+    let total = 0, prev = null, x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+    for (let k = 0; k <= 1440; k++) {
+      const t = (k / 1440) * Math.PI * 2;
+      const x = 16 * Math.sin(t) ** 3, y = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+      if (prev) total += Math.hypot(x - prev[0], y - prev[1]);
+      P.push([x, y, total]); prev = [x, y];
+      x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y);
+    }
+    // lekuk atas dibiarkan kosong sampai garisnya sudah 10% lebar ke samping: foto pertama & terakhir tidak saling menutupi
+    const celah = P.find((p) => (p[0] - x0) / (x1 - x0) >= 0.6)[2], out = [];
+    for (let j = 0, k = 0; j < n; j++) {
+      const target = n < 2 ? total / 2 : celah + (j / (n - 1)) * (total - 2 * celah);
+      while (k < P.length - 1 && P[k][2] < target) k++;
+      out.push([(P[k][0] - x0) / (x1 - x0), (P[k][1] - y0) / (y1 - y0)]);
+    }
+    return out;
+  }
+  function lihat(f) {
+    $('lihat-img').src = f.src; $('lihat-img').alt = f.ket || 'Foto kenangan';
+    $('lihat-ket').textContent = [f.ket, f.tgl].filter(Boolean).join(', ');
+    $('lihat').showModal();
+  }
+  let degupTimer = 0;
   function keAkhir() {
     clearTimeout(fTimer); fToken++;
     ganti('a-akhir');
-    if (!galeriJadi) {
-      galeriJadi = true;
-      daftar().forEach((f, i) => {
-        const b = document.createElement('button');
-        b.type = 'button'; b.className = 'mini';
-        b.style.setProperty('--r', ((i % 2 ? 1 : -1) * (1 + (i * 5) % 3)) + 'deg');
-        b.innerHTML = '<img alt="" loading="lazy">';
-        b.querySelector('img').src = f.src;
-        b.querySelector('img').alt = f.ket || 'Foto kenangan';
-        b.addEventListener('click', () => {
-          $('lihat-img').src = f.src; $('lihat-img').alt = f.ket || 'Foto kenangan';
-          $('lihat-ket').textContent = [f.ket, f.tgl].filter(Boolean).join(', ');
-          $('lihat').showModal();
-        });
-        $('galeri').appendChild(b);
-      });
-    }
+    const g = $('galeri'), L = daftar(), pts = titikHati(L.length);
+    g.classList.remove('utuh');
+    g.querySelectorAll('.mini').forEach((e) => e.remove());
+    const W = g.clientWidth, H = g.clientHeight;
+    L.forEach((f, i) => {
+      const [X, Y] = pts[i], b = document.createElement('button');
+      b.type = 'button'; b.className = 'mini';
+      b.style.cssText = `--x:${X.toFixed(4)};--y:${Y.toFixed(4)};--r:${((i % 2 ? 1 : -1) * acak(2, 9)).toFixed(1)}deg;` +
+        `--fx:${((0.5 - X) * W).toFixed(0)}px;--fy:${((0.45 - Y) * H).toFixed(0)}px;--d:${tenang ? 0 : 500 + i * 95}ms`;
+      b.setAttribute('aria-label', (f.ket || 'Foto kenangan') + (f.tgl ? ', ' + f.tgl : ''));
+      b.innerHTML = '<img alt="">';
+      b.firstChild.src = f.src;
+      b.addEventListener('click', () => lihat(f));
+      g.appendChild(b);
+    });
+    $('hitung').textContent = L.length + ' kenangan\ndan masih banyak lagi';
     $('ascii-akhir').innerHTML = '<span class="hati">  ♥        &lt;3        ♥  </span>\n' +
       wajah({ mata: '<span class="hati">♥</span>', pipi: '//', mulut: 'w' });
+    clearTimeout(degupTimer);
+    degupTimer = setTimeout(() => { g.classList.add('utuh'); konfeti(); }, tenang ? 0 : 500 + L.length * 95 + 900);
   }
   $('b-ulang').addEventListener('click', mulaiFoto);
   $('b-surat').addEventListener('click', () => { ganti('a-surat'); $('b-ke-akhir').hidden = false; });

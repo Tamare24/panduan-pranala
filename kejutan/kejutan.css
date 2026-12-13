@@ -78,7 +78,7 @@ body.terang .vinyet { opacity: .25; }
 @keyframes naik { 10% { opacity: .85; } 100% { transform: translate(var(--x), -105vh) rotate(var(--r)); opacity: 0; } }
 
 /* ---------- panggung ---------- */
-main { position: relative; z-index: 2; max-width: 760px; margin: 0 auto; padding: 64px 16px 56px; min-height: 100svh; display: grid; }
+main { position: relative; z-index: 2; max-width: 760px; margin: 0 auto; padding: 64px 16px 56px; min-height: 100svh; display: grid; grid-template-columns: minmax(0, 1fr); }
 body.berlagu main { min-height: auto; }
 .adegan { align-self: center; text-align: center; animation: muncul .9s ease both; }
 @keyframes muncul { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
@@ -129,6 +129,11 @@ body.terang .tombol { background: var(--mawar-tua); color: #fff; box-shadow: 0 0
 .kartu h2 { font: 400 34px/1.1 var(--vt); margin: 0 0 8px; text-align: center; }
 .kartu p { margin: 0 0 12px; font-size: 17px; }
 .petunjuk { background: #fdeef1; border-radius: 12px; padding: 10px 12px; font-family: var(--tangan); font-size: 19px !important; }
+.petunjuk.tanya { background: #fff; border: 2px solid var(--mawar); border-radius: 16px; padding: 12px 16px; text-align: center;
+  font-size: 24px !important; line-height: 1.3; color: var(--tinta); box-shadow: 0 6px 0 #fde3ea; }
+.kartu.goyang { animation: goyang .45s ease; }
+@keyframes goyang { 20% { transform: translateX(-9px) rotate(-1deg); } 40% { transform: translateX(8px) rotate(1deg); } 60% { transform: translateX(-5px); } 80% { transform: translateX(3px); } }
+.kartu.benar { box-shadow: 0 0 0 4px rgba(138, 214, 170, .7), 0 26px 50px -26px rgba(60, 30, 50, .65); transition: box-shadow .4s; }
 .kartu label { display: block; font-weight: 700; margin: 6px 0 6px; }
 .kartu input { width: 100%; font: 18px "Atkinson Hyperlegible", sans-serif; padding: 12px 14px; border-radius: 12px; border: 2px solid var(--garis); background: #fff; color: var(--tinta); }
 .kartu .tombol { width: 100%; margin-top: 14px; }
@@ -178,30 +183,115 @@ body.terang .tombol { background: var(--mawar-tua); color: #fff; box-shadow: 0 0
 @keyframes kedip { 50% { opacity: 0; } }
 .lanjut { font: 22px var(--vt); margin: 22px 0 0; color: var(--tinta-lembut); }
 
-/* ---------- pertunjukan foto ---------- */
-.kepala-foto { font: 24px var(--vt); margin: 0 0 4px; color: var(--mawar-tua); }
-.progres { font: 20px var(--vt); margin: 0 0 10px; color: var(--tinta-lembut); white-space: pre; }
-.tumpukan { position: relative; height: min(66vh, 560px); margin: 0 auto; max-width: 520px; }
-.polaroid { position: absolute; left: 50%; top: 50%; background: #fff; padding: 12px 12px 14px; margin: 0;
-  transform: translate(-50%, -50%) rotate(var(--r, 0deg));
-  box-shadow: 0 2px 0 rgba(0, 0, 0, .03), 0 22px 40px -18px rgba(60, 30, 50, .6); }
-.polaroid img { display: block; max-width: min(74vw, 400px); max-height: min(50vh, 420px); width: auto; height: auto; background: #f4e9ec; }
-.polaroid figcaption { font: 22px/1.25 var(--tangan); color: var(--tinta); text-align: center; margin-top: 10px; min-height: 28px; max-width: min(74vw, 400px); }
-.polaroid .tgl { display: block; font: 14px "Atkinson Hyperlegible", sans-serif; color: #9b7a8a; min-height: 18px; }
-.polaroid .selotip { left: 50%; margin-left: -48px; top: -13px; transform: rotate(-3deg); }
-.polaroid.hiasan { width: 260px; height: 300px; opacity: .55; }
-.polaroid.masuk { animation: fotoMasuk .9s cubic-bezier(.2, .8, .2, 1) both; }
-.polaroid.keluar { animation: fotoKeluar .8s ease-in both; }
-@keyframes fotoMasuk { from { opacity: 0; transform: translate(-50%, -44%) rotate(calc(var(--r) + 6deg)) scale(.94); } }
-@keyframes fotoKeluar { to { opacity: 0; transform: translate(-130%, -50%) rotate(-14deg); } }
-.kontrol { display: flex; justify-content: center; gap: 18px; margin-top: 8px; color: var(--tinta); }
+/* ---------- pertunjukan foto: bab per bulan, polaroid jatuh ke meja lalu "dicuci", latar ikut warna foto ---------- */
+.suasana { position: absolute; inset: 0; opacity: 0; transition: opacity 1.4s ease; }
+body.mode-foto .suasana { opacity: 1; }
+.suasana img { position: absolute; left: -12%; top: -12%; width: 124%; height: 124%; object-fit: cover; opacity: 0;
+  filter: blur(44px) saturate(1.45); transition: opacity 1.8s ease; }
+.suasana img.aktif { opacity: .72; }
+.suasana::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(255, 238, 230, .34), rgba(255, 228, 236, .12) 45%, rgba(58, 26, 54, .3)); }
 
-/* ---------- akhir ---------- */
-.judul-kecil { font: 400 34px var(--vt); margin: 0 0 18px; color: var(--mawar-tua); }
-.galeri { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 18px 14px; margin: 0 auto 34px; max-width: 640px; }
-.mini { background: #fff; border: 0; padding: 6px 6px 8px; cursor: zoom-in; transform: rotate(var(--r, 0deg)); box-shadow: 0 12px 22px -14px rgba(60, 30, 50, .7); transition: transform .25s; }
-.mini:hover { transform: rotate(0) scale(1.05); }
+.kepala-foto { margin: 0 0 6px; }
+.kepala-foto span, .kontrol { background: rgba(255, 250, 244, .86); border-radius: 999px; box-shadow: 0 8px 18px -12px rgba(60, 30, 50, .7);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.kepala-foto span { display: inline-block; font: 24px var(--vt); color: var(--mawar-tua); padding: 1px 18px; }
+/* meja selebar layar & dipotong ke samping: foto yang dilempar keluar tidak membuat halaman melebar di HP */
+.tumpukan { position: relative; height: clamp(230px, calc(100svh - var(--sisa, 300px)), 600px); width: 100vw; margin: 0 0 0 calc(50% - 50vw);
+  overflow: hidden; touch-action: pan-y; }
+@supports (overflow-x: clip) { .tumpukan { overflow-x: clip; overflow-y: visible; } }
+
+.polaroid { position: absolute; left: 50%; top: 50%; margin: 0; background: #fffdf8; padding: 12px 12px 10px; cursor: pointer;
+  transform: translate(-50%, -50%) rotate(var(--r, 0deg));
+  box-shadow: 0 1px 0 rgba(0, 0, 0, .04), 0 34px 54px -24px rgba(40, 16, 36, .78), 0 10px 20px -14px rgba(40, 16, 36, .55); }
+.polaroid .bingkai { position: relative; overflow: hidden; background: #2a2230; }
+.polaroid .bingkai img { display: block; width: 100%; height: 100%; object-fit: cover;
+  animation: kenBurns 9s ease-out both, cuci 2.8s ease-out both; }
+@keyframes kenBurns { from { transform: var(--kb0, scale(1.02)); } to { transform: var(--kb1, scale(1.12)); } }
+@keyframes cuci {
+  0% { filter: brightness(2.1) contrast(.45) saturate(0) sepia(.4) blur(2px); }
+  45% { filter: brightness(1.3) contrast(.8) saturate(.55) sepia(.2) blur(.4px); }
+  100% { filter: none; }
+}
+.polaroid .kilau { position: absolute; inset: 0; pointer-events: none; transform: translateX(-110%);
+  background: linear-gradient(115deg, transparent 38%, rgba(255, 255, 255, .5) 50%, transparent 62%);
+  animation: sapuKilau 1.5s 2.3s ease-in-out both; }
+@keyframes sapuKilau { to { transform: translateX(110%); } }
+.polaroid .stempel { position: absolute; right: 10px; bottom: 7px; font: 20px/1 var(--vt); letter-spacing: 1px; color: #ffa344;
+  text-shadow: 0 0 6px rgba(255, 120, 30, .9), 0 0 1px #ff7a1a; opacity: 0; animation: munculStempel .6s 2.2s ease both; }
+@keyframes munculStempel { to { opacity: .92; } }
+.polaroid figcaption { font: 25px/1.2 var(--tangan); color: var(--tinta); text-align: center; margin: 9px auto 0; min-height: 30px; }
+.polaroid .selotip { left: 50%; margin-left: -48px; top: -13px; transform: rotate(-3deg); z-index: 1; }
+
+.polaroid.masuk { animation: jatuh 1s cubic-bezier(.2, .9, .3, 1.05) both; }
+@keyframes jatuh {
+  0% { opacity: 0; transform: translate(-50%, -50%) translate(var(--dx, 0px), -70vh) rotate(calc(var(--r) * -5)) scale(1.2); }
+  45% { opacity: 1; }
+  72% { transform: translate(-50%, -50%) rotate(calc(var(--r) * 1.4)) scale(.985); }
+  100% { transform: translate(-50%, -50%) rotate(var(--r)) scale(1); }
+}
+.polaroid.tumpuk { cursor: default; pointer-events: none; filter: brightness(.86) saturate(.85);
+  transform: translate(-50%, -50%) translate(var(--px), var(--py)) rotate(var(--pr)) scale(.9);
+  transition: transform 1s cubic-bezier(.3, .7, .3, 1), filter 1s, opacity .7s; }
+.polaroid.tumpuk .bingkai img { animation-play-state: paused, running; }
+.polaroid.pudar { opacity: 0; }
+.polaroid.pergi { pointer-events: none; opacity: 0;
+  transform: translate(-50%, -50%) translate(var(--px), 40px) rotate(var(--pr)) scale(.82);
+  transition: transform .9s cubic-bezier(.5, 0, .7, .4), opacity .9s; }
+
+.percik { position: absolute; z-index: 5; font: 24px/1 var(--vt); color: var(--c); text-shadow: 0 0 8px var(--c); pointer-events: none;
+  transform: translate(-50%, -50%); animation: percik 1.2s cubic-bezier(.15, .7, .3, 1) forwards; }
+@keyframes percik {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(.3); }
+  20% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%, -50%) translate(var(--tx), var(--ty)) scale(var(--s)) rotate(40deg); }
+}
+
+.bab { position: absolute; inset: 0; z-index: 6; display: grid; place-content: center; text-align: center; pointer-events: none; }
+.bab-bulan { display: block; font: clamp(68px, 19vw, 124px)/1 var(--tangan); color: #fffaf4;
+  text-shadow: 0 3px 0 rgba(194, 69, 107, .55), 0 12px 44px rgba(60, 20, 50, .6); }
+.bab-tahun { display: block; font: 30px/1 var(--vt); letter-spacing: 8px; color: #fff; margin-top: 6px; text-shadow: 0 0 2px rgba(120, 40, 80, .9), 0 2px 12px rgba(60, 20, 50, .8); }
+.bab.main .bab-bulan { animation: babMasuk 2.1s ease both; }
+.bab.main .bab-tahun { animation: babMasuk 2.1s .15s ease both; }
+@keyframes babMasuk {
+  0% { opacity: 0; transform: translateY(20px) scale(.9); filter: blur(8px); }
+  24%, 74% { opacity: 1; transform: none; filter: none; }
+  100% { opacity: 0; transform: translateY(-16px) scale(1.04); filter: blur(5px); }
+}
+
+/* roll film: semua foto, diketuk untuk melompat */
+.pita { display: flex; align-items: center; gap: 7px; overflow-x: auto; scrollbar-width: none; margin: 16px auto 0; max-width: 640px; padding: 13px 16px;
+  border-radius: 6px; background-attachment: local, local, scroll;
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 238, 230, .7) 0 6px, transparent 6px 13px) 0 4px / 100% 4px no-repeat local,
+    repeating-linear-gradient(90deg, rgba(255, 238, 230, .7) 0 6px, transparent 6px 13px) 0 calc(100% - 4px) / 100% 4px no-repeat local,
+    #2b2027;
+  box-shadow: 0 14px 26px -16px rgba(40, 16, 36, .8); }
+.pita::-webkit-scrollbar { display: none; }
+.pita-foto { flex: none; width: 46px; height: 46px; padding: 0; border: 0; border-radius: 3px; overflow: hidden; cursor: pointer; background: #000;
+  opacity: .5; transition: opacity .3s, transform .3s, box-shadow .3s; }
+.pita-foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pita-foto.lewat { opacity: .82; }
+.pita-foto.aktif { opacity: 1; transform: scale(1.16); box-shadow: 0 0 0 2px var(--emas), 0 0 14px rgba(255, 207, 122, .75); }
+.pita-bulan { flex: none; font: 17px/1 var(--vt); color: var(--emas); padding-left: 4px; writing-mode: vertical-rl; transform: rotate(180deg); }
+.kontrol { display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; padding: 0 12px; color: var(--tinta); }
+.progres { font: 20px var(--vt); color: var(--tinta-lembut); min-width: 6ch; }
+
+/* ---------- akhir: foto-foto terbang membentuk hati ---------- */
+.judul-kecil { font: 400 34px var(--vt); margin: 0 0 10px; color: var(--mawar-tua); }
+.hati-galeri { --t: min(13.2vw, 84px); position: relative; width: min(100%, 560px); aspect-ratio: 32 / 30; margin: 0 auto 18px; }
+.hati-galeri.utuh { animation: degup 1.5s ease-in-out 2; }
+@keyframes degup { 0%, 100% { transform: scale(1); } 14% { transform: scale(1.04); } 28% { transform: scale(1); } 42% { transform: scale(1.025); } }
+.mini { position: absolute; z-index: 1; left: calc(var(--t) / 2 + (100% - var(--t)) * var(--x)); top: calc(var(--t) / 2 + (100% - var(--t)) * var(--y));
+  width: var(--t); background: #fff; border: 0; padding: 4px 4px 8px; cursor: zoom-in;
+  transform: translate(-50%, -50%) rotate(var(--r, 0deg)); box-shadow: 0 12px 22px -12px rgba(60, 30, 50, .75);
+  transition: transform .25s; animation: keHati .9s var(--d, 0ms) cubic-bezier(.2, .8, .25, 1.15) backwards; }
+.mini:hover, .mini:focus-visible { z-index: 2; transform: translate(-50%, -50%) rotate(0deg) scale(1.22); }
 .mini img { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; }
+@keyframes keHati { from { opacity: 0; transform: translate(-50%, -50%) translate(var(--fx), var(--fy)) rotate(calc(var(--r) * 9)) scale(.2); } }
+.tengah-hati { position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%); width: 44%; text-align: center; }
+.tengah-hati .ascii { font-size: clamp(8px, 2.3vw, 13px); margin: 0 auto 2px; }
+.hitung { font: clamp(14px, 3.6vw, 20px)/1.15 var(--tangan); color: var(--mawar-tua); margin: 0; white-space: pre-line; opacity: 0; transition: opacity 1.2s; }
+.hati-galeri.utuh .hitung { opacity: 1; }
 .penutup { font: 22px/1.45 var(--tangan); color: var(--tinta-lembut); margin: 0 auto 18px; max-width: 32ch; }
 .aksi { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px 18px; margin-bottom: 12px; color: var(--tinta); }
 .kembali { color: var(--mawar-tua); font-size: 16px; }
@@ -254,6 +344,7 @@ dialog p { font: 22px var(--tangan); text-align: center; margin: 10px 0 0; }
 /* layar sempit: pil kecil mengambang di bawah (piringan mungil + judul) agar foto tetap lega */
 @media (max-width: 1099px) {
   body.berlagu main { padding-bottom: 110px; }
+  body.berlagu .tumpukan { --sisa: 356px; }
   .vinyl { left: 50%; bottom: 12px; transform: translateX(-50%); width: auto; display: flex; align-items: center; gap: 12px;
     background: rgba(255, 248, 244, .92); border-radius: 999px; padding: 8px 18px 8px 8px; box-shadow: 0 12px 28px -14px rgba(60, 30, 50, .7);
     animation: none; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
@@ -272,11 +363,16 @@ dialog p { font: 22px var(--tangan); text-align: center; margin: 10px 0 0; }
   .ascii { font-size: 18px; }
   .ascii.kecil { font-size: 15px; }
   .surat { font-size: 21px; padding: 30px 20px 26px; }
-  .tumpukan { height: min(62vh, 520px); }
-  .polaroid.hiasan { width: 220px; height: 260px; }
+  body.berlagu .tumpukan { --sisa: 344px; }
+  .polaroid figcaption { font-size: 23px; }
+  .pita { margin-top: 12px; padding: 12px; }
+  .pita-foto { width: 40px; height: 40px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .adegan, .vinyl, .polaroid.masuk, .polaroid.keluar, .ketuk, .vinyl-petunjuk { animation: none; }
+  .adegan, .vinyl, .polaroid.masuk, .ketuk, .vinyl-petunjuk, .polaroid .bingkai img, .polaroid .kilau, .bab.main span,
+  .mini, .hati-galeri.utuh, .kartu.goyang { animation: none; }
+  .polaroid .stempel { animation: none; opacity: .92; }
+  .polaroid.tumpuk, .polaroid.pergi, .suasana img { transition: none; }
   .vinyl.main .piringan { animation-duration: 6s; }
   .vinyl.main .not-vinyl b { animation: none; }
   .bokeh i { animation: none; }

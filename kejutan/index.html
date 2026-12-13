@@ -15,6 +15,7 @@
 <div class="latar" aria-hidden="true">
   <div class="langit malam-l"></div>
   <div class="langit senja-l"></div>
+  <div class="suasana" id="suasana"><img alt=""><img alt=""></div>
   <div class="bokeh" id="bokeh"></div>
   <pre class="bintang" id="bintang"></pre>
   <div class="cahaya-lilin"></div>
@@ -56,11 +57,11 @@
       <pre class="ascii kecil" id="ascii-ngintip" aria-hidden="true"></pre>
       <form class="kartu kertas" id="f-kunci" autocomplete="off">
         <span class="selotip kiri"></span><span class="selotip kanan"></span>
-        <h2>Hadiah ini terkunci</h2>
-        <p>Isinya surat dan foto-foto kenangan kalian. Kuncinya sandi rahasia yang cuma kalian berdua tahu.</p>
+        <h2 id="judul-kunci">Hadiah ini terkunci</h2>
+        <p id="pengantar-kunci">Isinya surat dan foto-foto kenangan kalian. Kuncinya sandi rahasia yang cuma kalian berdua tahu.</p>
         <p class="petunjuk" id="petunjuk" hidden></p>
-        <label for="sandi">Sandi</label>
-        <input id="sandi" type="password" autocomplete="off" required>
+        <label for="sandi" id="label-sandi">Sandi</label>
+        <input id="sandi" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" required>
         <button class="tombol" type="submit" id="b-buka">buka</button>
         <p class="pesan-salah" id="salah" role="alert"></p>
       </form>
@@ -102,17 +103,17 @@
     <button class="ascii-btn" id="b-ke-akhir" type="button" hidden>[ kembali ]</button>
   </section>
 
-  <!-- 7. foto satu per satu -->
+  <!-- 7. foto satu per satu: bab per bulan, polaroid jatuh ke meja lalu "dicuci", latar ikut warna foto -->
   <section class="adegan" id="a-foto" hidden>
-    <p class="kepala-foto">kenangan kita</p>
-    <p class="progres" id="progres" aria-live="polite"></p>
+    <p class="kepala-foto"><span id="bab-kecil">kenangan kita</span></p>
     <div class="tumpukan" id="tumpukan">
-      <figure class="polaroid hiasan" style="--r:-7deg" aria-hidden="true"></figure>
-      <figure class="polaroid hiasan" style="--r:5deg" aria-hidden="true"></figure>
+      <div class="bab" id="bab" hidden aria-hidden="true"><span class="bab-bulan"></span><span class="bab-tahun"></span></div>
     </div>
+    <div class="pita" id="pita" aria-label="Semua foto"></div>
     <div class="kontrol">
       <button class="ascii-btn" id="b-mundur" type="button" aria-label="Foto sebelumnya">[&lt;]</button>
       <button class="ascii-btn" id="b-jeda" type="button" aria-label="Jeda">[ || ]</button>
+      <span class="progres" id="progres" aria-live="polite"></span>
       <button class="ascii-btn" id="b-maju" type="button" aria-label="Foto berikutnya">[&gt;]</button>
     </div>
   </section>
@@ -120,8 +121,12 @@
   <!-- 8. akhir -->
   <section class="adegan" id="a-akhir" hidden>
     <h2 class="judul-kecil">semua kenangan kita</h2>
-    <div class="galeri" id="galeri"></div>
-    <pre class="ascii" id="ascii-akhir" aria-label="Pranala dengan mata hati"></pre>
+    <div class="hati-galeri" id="galeri">
+      <div class="tengah-hati">
+        <pre class="ascii" id="ascii-akhir" aria-label="Pranala dengan mata hati"></pre>
+        <p class="hitung" id="hitung"></p>
+      </div>
+    </div>
     <p class="penutup">Terima kasih sudah merawatku dan merawat kalian berdua. Semoga tahun ini penuh hal-hal hangat.</p>
     <div class="aksi">
       <button class="ascii-btn" id="b-ulang" type="button">[ putar foto lagi ]</button>
